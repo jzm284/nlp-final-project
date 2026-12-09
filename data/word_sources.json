@@ -1,0 +1,29 @@
+{
+  "scope": "Small manually reviewed shortlist, not a complete mirror of the supplied sites.",
+  "sources": {
+    "imposter_app": {
+      "url": "https://imposter.app/imposter-game-words/",
+      "reviewed_on": "2026-11-27",
+      "selection_notes": "Selected familiar concrete nouns from multiple topic groups; omit phrases, proper names and abstract concepts."
+    },
+    "timeleft": {
+      "url": "https://timeleft.com/tools/imposter-game/words/",
+      "reviewed_on": "2026-11-27",
+      "selection_notes": "Reviewed the indexed page text. Extract individual words from its paired-word inventory; do not adopt the close-word rule or expose word pairs to experiment agents."
+    },
+    "gameonfamily": {
+      "url": "https://play.gameonfamily.com/imposter/words/",
+      "reviewed_on": "2026-11-27",
+      "selection_notes": "Selected concrete everyday nouns and natural features; website difficulty labels are not validated difficulty measurements for LLMs."
+    }
+  },
+  "policy": [
+    "Candidate entries are not loaded into agent prompts or experiment schedules.",
+    "The experiment uses data/words.csv only: 100 evaluation targets across 20 categories, plus a disjoint pilot bank.",
+    "Replacing targets requires updating words.csv, rechecking demo/pilot separation, and reviewing/freezing a new configuration before collection.",
+    "All shortlisted targets are alphabetic single words, distinct from the active bank and every exact demonstration token at review time.",
+    "Categories are our proposed broad mappings; author semantic review is still required. Avoid selecting numerous synonyms or near-duplicate objects.",
+    "Do not give source hint text, word pairs, candidate lists or source category inventories to experiment agents.",
+    "Public availability does not establish whether pretrained models have previously seen these words or lists."
+  ]
+}

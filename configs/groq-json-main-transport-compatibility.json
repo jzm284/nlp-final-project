@@ -1,0 +1,13 @@
+{
+  "approved_code_hash": "c680ac716ed2cfa826250922c18ad5bde98f43bc62521fc4056e5c7167f98736",
+  "approved_files": [
+    "src/imposter/transport.py",
+    "src/imposter/inference.py",
+    "src/imposter/runner.py"
+  ],
+  "frozen_receipt_sha256": "61d566b4f227a0c36c2e1f305771f4151c0fbfd8fd17c29238c230bfe7c0f909",
+  "original_code_hash": "a51ca18aa031d0b71d58e4a118052cfdb7eadeb33504ab0d013f8b5d9ab63db0",
+  "original_protocol_hash": "75eae7d2d8cf12fa468d8ed772e3019ceac838716469b13e42da54403d04ca18",
+  "purpose": "Exact infrastructure-only source migration; original frozen protocol hash and manifest remain unchanged.",
+  "run_id": "groq-json-main"
+}

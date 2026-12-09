@@ -1,0 +1,61 @@
+candidate_id,category,word,source_id,source_url,status
+c000,Food,pizza,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c001,Food,coffee,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c002,Food,sandwich,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c003,Food,popcorn,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c004,Animals,dog,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c005,Animals,lion,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c006,Animals,shark,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c007,Animals,kangaroo,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c008,Buildings,airport,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c009,Buildings,aquarium,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c010,Buildings,supermarket,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c011,Buildings,bakery,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c012,Clothing and accessories,sunglasses,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c013,Clothing and accessories,wallet,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c014,Clothing and accessories,jeans,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c015,Clothing and accessories,sneakers,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c016,Technology,phone,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c017,Technology,headphones,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c018,Technology,smartphone,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c019,Technology,charger,imposter_app,https://imposter.app/imposter-game-words/,candidate_not_scheduled
+c020,Household objects,sofa,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c021,Household objects,armchair,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c022,Household objects,microwave,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c023,Household objects,oven,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c024,Household objects,toaster,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c025,Household objects,dishwasher,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c026,Household objects,fork,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c027,Household objects,spoon,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c028,Household objects,mug,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c029,Household objects,bowl,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c030,Food,waffle,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c031,Food,muffin,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c032,Food,bagel,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c033,Food,pretzel,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c034,Food,honey,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c035,Transportation,ferry,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c036,Transportation,bus,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c037,Transportation,taxi,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c038,Transportation,subway,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c039,Personal care items,hairbrush,timeleft,https://timeleft.com/tools/imposter-game/words/,candidate_not_scheduled
+c040,Landforms,river,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c041,Landforms,lake,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c042,Landforms,hill,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c043,Landforms,glacier,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c044,Landforms,geyser,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c045,Landforms,cliff,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c046,Landforms,plateau,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c047,Landforms,prairie,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c048,Landforms,savannah,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c049,Landforms,tundra,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c050,Landforms,sinkhole,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c051,Plants,tree,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c052,Plants,flower,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c053,Plants,grass,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c054,Plants,leaf,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c055,Plants,mangrove,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c056,Materials,rock,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c057,Musical instruments,saxophone,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c058,Office supplies,pencil,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled
+c059,Office supplies,pen,gameonfamily,https://play.gameonfamily.com/imposter/words/,candidate_not_scheduled

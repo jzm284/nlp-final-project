@@ -1,0 +1,35 @@
+{
+  "version": "protocol-v2",
+  "seed": 20261127,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "max_tokens": 32,
+  "cot_max_tokens": 256,
+  "timeout_seconds": 60,
+  "max_attempts": 3,
+  "concurrency": 8,
+  "game_workers": 8,
+  "budget_usd": 5.0,
+  "words": "data/words.csv",
+  "demonstrations": "data/demonstrations.json",
+  "routes": {
+    "8B": {
+      "model": "meta-llama/llama-3.1-8b-instruct",
+      "provider_slug": null,
+      "provider_name": null,
+      "quantization": "unknown",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null,
+      "verified_at": null
+    },
+    "70B": {
+      "model": "meta-llama/llama-3.3-70b-instruct",
+      "provider_slug": null,
+      "provider_name": null,
+      "quantization": "unknown",
+      "input_usd_per_million": null,
+      "output_usd_per_million": null,
+      "verified_at": null
+    }
+  }
+}

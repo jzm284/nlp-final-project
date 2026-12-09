@@ -1,0 +1,21 @@
+{
+  "author_reviewed": true,
+  "conditions": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C6",
+    "C7",
+    "C8",
+    "C9",
+    "C10",
+    "C11",
+    "C12"
+  ],
+  "created_at": "2026-11-27T23:32:44.507077+00:00",
+  "games_per_condition": 100,
+  "note": "Review receipt, not evidence of pilot success or course approval",
+  "protocol_hash": "87dbc7771256b8c1d0ff78de741046cc717bb3f45336ddb93f8185fd3b6098a4"
+}
