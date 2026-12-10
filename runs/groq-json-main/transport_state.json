@@ -1,17 +1,17 @@
 {
   "domains": {
     "global": {
-      "cooldown_until_unix": 1795971478.3397849,
-      "interval_seconds": 0.4,
-      "rate_limit_count": 2
+      "cooldown_until_unix": 1796944542.6430655,
+      "interval_seconds": 0.1,
+      "rate_limit_count": 0
     },
     "model:70B": {
-      "cooldown_until_unix": 1795971473.706167,
+      "cooldown_until_unix": 1796944542.6430683,
       "interval_seconds": 0.1,
       "rate_limit_count": 0
     },
     "model:8B": {
-      "cooldown_until_unix": 1795971473.706166,
+      "cooldown_until_unix": 1796944542.6430697,
       "interval_seconds": 0.1,
       "rate_limit_count": 0
     }
