@@ -1,0 +1,18 @@
+{
+  "actual_cost_usd": 0.11557011000000018,
+  "completed": 50,
+  "correction_attempts": 9,
+  "correction_successes": 7,
+  "cost_unavailable_attempts": 0,
+  "errors": [],
+  "estimated_cost_usd": 0.0,
+  "final_invalid_actions": 5,
+  "guard_spend_usd": 0.11557011000000018,
+  "incomplete_game_ids": [],
+  "initial_invalid_actions": 12,
+  "planned": 50,
+  "requests": 988,
+  "status": "complete",
+  "uncertain_cost_reserve_usd": 0.0,
+  "updated_at": "2026-12-11T00:54:06.915065+00:00"
+}

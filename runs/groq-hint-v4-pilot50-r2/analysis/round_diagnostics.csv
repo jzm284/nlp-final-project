@@ -1,0 +1,16 @@
+condition,round,games_reaching_round,correct_votes,opportunities,accuracy,label
+C1,1,10,4,40,0.1,LIVE / pilot / complete
+C1,2,10,7,30,0.23333333333333334,LIVE / pilot / complete
+C1,3,8,8,16,0.5,LIVE / pilot / complete
+C2,1,10,8,36,0.2222222222222222,LIVE / pilot / complete
+C2,2,7,3,21,0.14285714285714285,LIVE / pilot / complete
+C2,3,7,5,12,0.4166666666666667,LIVE / pilot / complete
+C5,1,10,13,40,0.325,LIVE / pilot / complete
+C5,2,7,6,21,0.2857142857142857,LIVE / pilot / complete
+C5,3,5,3,10,0.3,LIVE / pilot / complete
+C6,1,10,10,40,0.25,LIVE / pilot / complete
+C6,2,7,5,21,0.23809523809523808,LIVE / pilot / complete
+C6,3,6,5,12,0.4166666666666667,LIVE / pilot / complete
+C8,1,10,7,40,0.175,LIVE / pilot / complete
+C8,2,7,7,21,0.3333333333333333,LIVE / pilot / complete
+C8,3,4,5,8,0.625,LIVE / pilot / complete

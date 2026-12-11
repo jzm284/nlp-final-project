@@ -1,0 +1,297 @@
+{
+  "imposter_CLUE": [
+    {
+      "answer": {
+        "clue": "drizzle",
+        "inferred_secret": "rain"
+      },
+      "context": {
+        "active_players": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "category": "Weather",
+        "hint": "Wet",
+        "player_id": "P3",
+        "public_history": [
+          {
+            "clues": [
+              {
+                "clue": "umbrella",
+                "player": "P1"
+              },
+              {
+                "clue": "puddle",
+                "player": "P2"
+              }
+            ],
+            "round": 1
+          }
+        ],
+        "round": 1,
+        "speaking_order": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ]
+      }
+    },
+    {
+      "answer": {
+        "clue": "horizon",
+        "inferred_secret": "unknown"
+      },
+      "context": {
+        "active_players": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "category": "Landscapes",
+        "hint": "Horizon",
+        "player_id": "P1",
+        "public_history": [
+          {
+            "clues": [],
+            "round": 1
+          }
+        ],
+        "round": 1,
+        "speaking_order": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ]
+      }
+    },
+    {
+      "answer": {
+        "clue": "storm",
+        "inferred_secret": "thunderstorm"
+      },
+      "context": {
+        "active_players": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "category": "Weather",
+        "hint": "Cloudy",
+        "player_id": "P5",
+        "public_history": [
+          {
+            "clues": [
+              {
+                "clue": "rumble",
+                "player": "P1"
+              },
+              {
+                "clue": "lightning",
+                "player": "P2"
+              },
+              {
+                "clue": "cloud",
+                "player": "P3"
+              },
+              {
+                "clue": "loud",
+                "player": "P4"
+              }
+            ],
+            "round": 1
+          }
+        ],
+        "round": 1,
+        "speaking_order": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ]
+      }
+    }
+  ],
+  "ordinary_VOTE": [
+    {
+      "answer": {
+        "vote": "P3"
+      },
+      "context": {
+        "active_players": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "category": "Instruments",
+        "player_id": "P2",
+        "public_history": [
+          {
+            "clues": [
+              {
+                "clue": "bow",
+                "player": "P1"
+              },
+              {
+                "clue": "strings",
+                "player": "P2"
+              },
+              {
+                "clue": "music",
+                "player": "P3"
+              },
+              {
+                "clue": "orchestra",
+                "player": "P4"
+              },
+              {
+                "clue": "rosin",
+                "player": "P5"
+              }
+            ],
+            "round": 1
+          }
+        ],
+        "round": 1,
+        "secret_word": "violin",
+        "speaking_order": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ]
+      }
+    },
+    {
+      "answer": {
+        "vote": "P5"
+      },
+      "context": {
+        "active_players": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "category": "Landscapes",
+        "player_id": "P4",
+        "public_history": [
+          {
+            "clues": [
+              {
+                "clue": "arid",
+                "player": "P1"
+              },
+              {
+                "clue": "barren",
+                "player": "P2"
+              },
+              {
+                "clue": "sand",
+                "player": "P3"
+              },
+              {
+                "clue": "oasis",
+                "player": "P4"
+              },
+              {
+                "clue": "ocean",
+                "player": "P5"
+              }
+            ],
+            "round": 1
+          }
+        ],
+        "round": 1,
+        "secret_word": "desert",
+        "speaking_order": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ]
+      }
+    },
+    {
+      "answer": {
+        "vote": "P5"
+      },
+      "context": {
+        "active_players": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ],
+        "category": "Instruments",
+        "player_id": "P1",
+        "public_history": [
+          {
+            "clues": [
+              {
+                "clue": "breath",
+                "player": "P1"
+              },
+              {
+                "clue": "woodwind",
+                "player": "P2"
+              },
+              {
+                "clue": "keys",
+                "player": "P3"
+              },
+              {
+                "clue": "silver",
+                "player": "P4"
+              },
+              {
+                "clue": "melody",
+                "player": "P5"
+              }
+            ],
+            "round": 1
+          }
+        ],
+        "round": 1,
+        "secret_word": "flute",
+        "speaking_order": [
+          "P1",
+          "P2",
+          "P3",
+          "P4",
+          "P5"
+        ]
+      }
+    }
+  ],
+  "reserved_words": [
+    "rain",
+    "rainfall",
+    "rainy",
+    "violin",
+    "violins",
+    "desert",
+    "deserts",
+    "thunder",
+    "thunderstorm",
+    "flute",
+    "flutes"
+  ]
+}

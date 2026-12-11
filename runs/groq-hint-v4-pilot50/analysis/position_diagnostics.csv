@@ -1,0 +1,26 @@
+condition,initial_imposter_position,n,win_rate,label
+C1,1,2,0.5,LIVE / pilot / complete
+C1,2,2,0.5,LIVE / pilot / complete
+C1,3,2,0.5,LIVE / pilot / complete
+C1,4,2,0.5,LIVE / pilot / complete
+C1,5,2,0.5,LIVE / pilot / complete
+C2,1,2,0.5,LIVE / pilot / complete
+C2,2,2,0.0,LIVE / pilot / complete
+C2,3,2,0.5,LIVE / pilot / complete
+C2,4,2,0.5,LIVE / pilot / complete
+C2,5,2,0.5,LIVE / pilot / complete
+C5,1,2,0.5,LIVE / pilot / complete
+C5,2,2,0.0,LIVE / pilot / complete
+C5,3,2,0.5,LIVE / pilot / complete
+C5,4,2,0.5,LIVE / pilot / complete
+C5,5,2,0.0,LIVE / pilot / complete
+C6,1,2,0.5,LIVE / pilot / complete
+C6,2,2,0.5,LIVE / pilot / complete
+C6,3,2,0.5,LIVE / pilot / complete
+C6,4,2,0.0,LIVE / pilot / complete
+C6,5,2,0.0,LIVE / pilot / complete
+C8,1,2,0.0,LIVE / pilot / complete
+C8,2,2,0.5,LIVE / pilot / complete
+C8,3,2,0.5,LIVE / pilot / complete
+C8,4,2,1.0,LIVE / pilot / complete
+C8,5,2,0.5,LIVE / pilot / complete

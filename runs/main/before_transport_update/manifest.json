@@ -1,0 +1,270 @@
+{
+  "code_hash": "c330c776a828f5cc11f4d47bca7f066a52215119f2ce08a988d6d3fd4daf9e01",
+  "conditions": [
+    {
+      "detector_technique": "ZS",
+      "id": "C1",
+      "imposter_model": "8B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C2",
+      "imposter_model": "70B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "70B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C3",
+      "imposter_model": "8B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "70B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C4",
+      "imposter_model": "70B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C5",
+      "imposter_model": "8B",
+      "imposter_technique": "FS",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C6",
+      "imposter_model": "8B",
+      "imposter_technique": "COT",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "FS",
+      "id": "C7",
+      "imposter_model": "8B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "COT",
+      "id": "C8",
+      "imposter_model": "8B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C9",
+      "imposter_model": "70B",
+      "imposter_technique": "FS",
+      "ordinary_model": "70B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C10",
+      "imposter_model": "70B",
+      "imposter_technique": "COT",
+      "ordinary_model": "70B"
+    },
+    {
+      "detector_technique": "FS",
+      "id": "C11",
+      "imposter_model": "70B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "70B"
+    },
+    {
+      "detector_technique": "COT",
+      "id": "C12",
+      "imposter_model": "70B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "70B"
+    }
+  ],
+  "config": {
+    "budget_usd": 5.0,
+    "concurrency": 8,
+    "cot_max_tokens": 256,
+    "demonstrations": "data/demonstrations.json",
+    "game_workers": 8,
+    "max_attempts": 3,
+    "max_tokens": 32,
+    "routes": {
+      "70B": {
+        "endpoint_metadata": {
+          "context_length": 131072,
+          "latency_last_30m": null,
+          "max_completion_tokens": 128000,
+          "max_prompt_tokens": null,
+          "model_id": "meta-llama/llama-3.3-70b-instruct",
+          "model_name": "Meta: Llama 3.3 70B Instruct",
+          "name": "AkashML | meta-llama/llama-3.3-70b-instruct",
+          "native_tools": {},
+          "pricing": {
+            "completion": "0.00000052",
+            "discount": 0,
+            "input_cache_read": "0.0000001",
+            "prompt": "0.0000002"
+          },
+          "provider_name": "AkashML",
+          "quantization": "fp8",
+          "service_tier": null,
+          "status": 0,
+          "supported_parameters": [
+            "temperature",
+            "top_p",
+            "top_k",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "repetition_penalty",
+            "seed",
+            "max_tokens",
+            "structured_outputs",
+            "tools",
+            "tool_choice",
+            "response_format",
+            "logprobs",
+            "top_logprobs"
+          ],
+          "supports_diarization": false,
+          "supports_image_reference": false,
+          "supports_implicit_caching": true,
+          "supports_multiple_audio_references": false,
+          "supports_tool_choice": {
+            "auto": true,
+            "function": true,
+            "none": true,
+            "required": true
+          },
+          "supports_voice_cloning": false,
+          "tag": "akashml/fp8",
+          "throughput_last_30m": null,
+          "uptime_last_1d": 98.77433309300649,
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100
+        },
+        "input_usd_per_million": 0.19999999999999998,
+        "model": "meta-llama/llama-3.3-70b-instruct",
+        "output_usd_per_million": 0.52,
+        "provider_name": "AkashML",
+        "provider_slug": "akashml/fp8",
+        "quantization": "fp8",
+        "verified_at": "2026-11-27T23:31:36.980819+00:00"
+      },
+      "8B": {
+        "endpoint_metadata": {
+          "context_length": 131072,
+          "latency_last_30m": null,
+          "max_completion_tokens": 16384,
+          "max_prompt_tokens": null,
+          "model_id": "meta-llama/llama-3.1-8b-instruct",
+          "model_name": "Meta: Llama 3.1 8B Instruct",
+          "name": "DeepInfra | meta-llama/llama-3.1-8b-instruct",
+          "native_tools": {},
+          "pricing": {
+            "completion": "0.00000004",
+            "discount": 0,
+            "prompt": "0.00000002"
+          },
+          "provider_name": "DeepInfra",
+          "quantization": "fp8",
+          "service_tier": null,
+          "status": 0,
+          "supported_parameters": [
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "frequency_penalty",
+            "presence_penalty",
+            "repetition_penalty",
+            "top_k",
+            "seed",
+            "min_p",
+            "logit_bias",
+            "response_format"
+          ],
+          "supports_diarization": false,
+          "supports_image_reference": false,
+          "supports_implicit_caching": false,
+          "supports_multiple_audio_references": false,
+          "supports_tool_choice": {
+            "auto": true,
+            "function": true,
+            "none": true,
+            "required": true
+          },
+          "supports_voice_cloning": false,
+          "tag": "deepinfra/fp8",
+          "throughput_last_30m": null,
+          "uptime_last_1d": 100,
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100
+        },
+        "input_usd_per_million": 0.02,
+        "model": "meta-llama/llama-3.1-8b-instruct",
+        "output_usd_per_million": 0.04,
+        "provider_name": "DeepInfra",
+        "provider_slug": "deepinfra/fp8",
+        "quantization": "fp8",
+        "verified_at": "2026-11-27T23:31:36.980819+00:00"
+      }
+    },
+    "seed": 20261127,
+    "temperature": 0.6,
+    "timeout_seconds": 60,
+    "top_p": 0.95,
+    "version": "protocol-v2",
+    "words": "data/words.csv"
+  },
+  "config_hash": "79f2c247a92711aa3af5097d7b0255cdc46c8371f73fc33f312cc97a70b61bad",
+  "cost_guard": "Best effort; ambiguous requests retain maximum reservations. Use a provider key limit.",
+  "created_at": "2026-11-27T23:32:44.584889+00:00",
+  "demonstrations_hash": "51accd11d61a0f2791c1c3ed52e3dc8868bfe1d4716c018b931971abc3452e8f",
+  "games_per_condition": 100,
+  "git_commit": null,
+  "mode": "live",
+  "package_versions": {
+    "httpx": "0.29.0",
+    "imposter-experiments": "0.1.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "openai": "2.54.0",
+    "python": "3.12.5",
+    "python-dotenv": "1.2.4"
+  },
+  "prompt_hash": "a0898a977f502f1460da369530ddc8a1400219ce32b5bd6d36d4f4a5be6fcbc7",
+  "protocol_hash": "87dbc7771256b8c1d0ff78de741046cc717bb3f45336ddb93f8185fd3b6098a4",
+  "remote_determinism": false,
+  "review_receipt": {
+    "author_reviewed": true,
+    "conditions": [
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5",
+      "C6",
+      "C7",
+      "C8",
+      "C9",
+      "C10",
+      "C11",
+      "C12"
+    ],
+    "created_at": "2026-11-27T23:32:44.507077+00:00",
+    "games_per_condition": 100,
+    "note": "Review receipt, not evidence of pilot success or course approval",
+    "protocol_hash": "87dbc7771256b8c1d0ff78de741046cc717bb3f45336ddb93f8185fd3b6098a4"
+  },
+  "run_id": "main",
+  "schedule_hash": "c8d879594ca6c6a2890b6440824c440bd6949e5d57ab95b33bd4a4f8aa6bb4be",
+  "split": "evaluation",
+  "word_bank_hash": "060b464aa0f3b7c89562cb2fda31a6c45047e3d783aea85cf2cd683c0cf214fc"
+}

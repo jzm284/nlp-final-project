@@ -2,8 +2,6 @@ import csv
 import hashlib
 import json
 import random
-import re
-from collections import Counter
 from pathlib import Path
 
 from .game import PLAYERS
@@ -23,21 +21,24 @@ def load_banks(word_path, demo_path):
     demos = json.loads(Path(demo_path).read_text())
     if len({w["word_id"] for w in words}) != len(words) or len({w["word"].lower() for w in words}) != len(words):
         raise ValueError("Duplicate word or word ID")
-    demo_tokens = set(re.findall(r"[a-z]+", json.dumps(demos).lower()))
+    from .game import discloses_target
+    categories = {"Disney & Pixar", "Christmas & Holiday Traditions", "Animals",
+                  "Food & Drinks", "Movies & Film Franchises", "Famous People & Celebrities"}
+    reserved = {word.casefold() for word in demos["reserved_words"]}
+    demo_text = json.dumps(demos, ensure_ascii=False)
     for w in words:
-        if not re.fullmatch("[a-zA-Z]+", w["word"]) or w["split"] not in {"pilot", "evaluation"} or not w["category"]:
-            raise ValueError("Invalid word bank row")
-        if w["word"].lower() in demo_tokens:
+        if (not w["word"].strip() or not w.get("hint", "").strip()
+                or w["split"] not in {"pilot", "evaluation"}):
+            raise ValueError("Invalid word bank row: word, hint, and split required")
+        if w["word"].casefold() in reserved or discloses_target(demo_text, w["word"]):
             raise ValueError(f"Demo/word-bank overlap: {w['word']}")
-    counts = Counter(w["split"] for w in words)
-    if counts["evaluation"] != 100 or counts["pilot"] < 5:
-        raise ValueError("Need 100 evaluation targets and at least 5 pilot targets")
-    evaluation_categories = Counter(w["category"] for w in words if w["split"] == "evaluation")
-    if len(evaluation_categories) < 20 or min(evaluation_categories.values()) < 5:
-        raise ValueError("Use 20 broad evaluation categories with 5 distinct targets each")
-    for w in words:
-        if w["word"].casefold() in re.findall(r"[a-z]+", w["category"].casefold()):
+        if discloses_target(w["category"], w["word"]):
             raise ValueError("A category must not contain its target word")
+        if discloses_target(w["hint"], w["word"]):
+            raise ValueError("A hint must not disclose its target word")
+    for split in ("pilot", "evaluation"):
+        if {w["category"] for w in words if w["split"] == split} != categories:
+            raise ValueError("Need all 6 categories in each split")
     from .prompts import validate_demos
     validate_demos(demos)
     return words, demos
@@ -86,15 +87,26 @@ def speaking_position_counts(schedule, round_number=1):
                 for position in range(5)} for p in PLAYERS}
 
 
-def make_schedule(words, split, games, seed):
+def make_schedule(words, split, games, seed, *, pilot_categories=None):
     bank = [w for w in words if w["split"] == split]
-    if not 1 <= games <= len(bank):
-        raise ValueError(f"--games must be 1..{len(bank)} for {split}; targets are not repeated")
-    random.Random(stable_seed(seed, split, "words")).shuffle(bank)
+    if pilot_categories is not None:
+        available = {w["category"] for w in bank}
+        if (split != "pilot" or not isinstance(pilot_categories, list) or not pilot_categories
+                or any(not isinstance(c, str) for c in pilot_categories)
+                or len(set(pilot_categories)) != len(pilot_categories)
+                or not set(pilot_categories) <= available):
+            raise ValueError("pilot_categories must be a nonempty unique list of known categories for pilot only")
+        bank = [w for w in bank if w["category"] in pilot_categories]
+    if games < 1 or not bank:
+        raise ValueError("Need positive games and a nonempty split")
+    categories = sorted({w["category"] for w in bank})
+    pools = {c: [w for w in bank if w["category"] == c] for c in categories}
+    rng = random.Random(stable_seed(seed, split, "category_then_pair_v4"))
+    sampled = [rng.choice(pools[rng.choice(categories)]) for _ in range(games)]
     assignments = balanced_assignments(games, seed, split)
     later_orders = {r: balanced_orders(games, seed, split, r) for r in (2, 3)}
     schedule = []
-    for i, word in enumerate(bank[:games]):
+    for i, word in enumerate(sampled):
         sid = f"{split}-{i:03d}"
         first, imposter = assignments[i]
         position = first.index(imposter)

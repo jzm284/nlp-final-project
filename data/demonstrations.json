@@ -46,9 +46,13 @@
               }
             ]
           }
-        ]
+        ],
+        "hint": "Wet"
       },
-      "answer": "FINAL: drizzle"
+      "answer": {
+        "inferred_secret": "rain",
+        "clue": "drizzle"
+      }
     },
     {
       "context": {
@@ -74,9 +78,13 @@
             "round": 1,
             "clues": []
           }
-        ]
+        ],
+        "hint": "Horizon"
       },
-      "answer": "FINAL: horizon"
+      "answer": {
+        "inferred_secret": "unknown",
+        "clue": "horizon"
+      }
     },
     {
       "context": {
@@ -119,9 +127,13 @@
               }
             ]
           }
-        ]
+        ],
+        "hint": "Cloudy"
       },
-      "answer": "FINAL: storm"
+      "answer": {
+        "inferred_secret": "thunderstorm",
+        "clue": "storm"
+      }
     }
   ],
   "ordinary_VOTE": [
@@ -173,7 +185,9 @@
         ],
         "secret_word": "violin"
       },
-      "answer": "FINAL: P3"
+      "answer": {
+        "vote": "P3"
+      }
     },
     {
       "context": {
@@ -204,7 +218,7 @@
               },
               {
                 "player": "P2",
-                "clue": "dunes"
+                "clue": "barren"
               },
               {
                 "player": "P3",
@@ -223,7 +237,9 @@
         ],
         "secret_word": "desert"
       },
-      "answer": "FINAL: P5"
+      "answer": {
+        "vote": "P5"
+      }
     },
     {
       "context": {
@@ -273,7 +289,9 @@
         ],
         "secret_word": "flute"
       },
-      "answer": "FINAL: P5"
+      "answer": {
+        "vote": "P5"
+      }
     }
   ]
 }

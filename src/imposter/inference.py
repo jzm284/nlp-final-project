@@ -184,6 +184,8 @@ class Mock:
             if clue == ctx.get("secret_word"):
                 clue = "different"
             answer = {"clue": clue}
+            if "hint" in ctx:
+                answer = {"inferred_secret": "unknown", **answer}
         else:
             answer = {"vote": rng.choice([p for p in ctx["active_players"] if p != ctx["player_id"]])}
         if technique == "COT":

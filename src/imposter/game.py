@@ -3,12 +3,13 @@ import copy
 import json
 import random
 import re
+import unicodedata
 from collections import Counter
 from dataclasses import asdict, dataclass, field
 
 PLAYERS = tuple(f"P{i}" for i in range(1, 6))
 CLUE_PATTERN = re.compile(r"[A-Za-z]+(?:[-'][A-Za-z]+)*", re.ASCII)
-PARSER_VERSION = "json-retry-v3"
+PARSER_VERSION = "private-guess-v5"
 LABEL_PATTERN = re.compile(r"(FINAL|CLUE|VOTE)\s*:\s*(.*)", re.IGNORECASE)
 
 
@@ -19,7 +20,18 @@ def discloses_target(value: str, target: str) -> bool:
     hyphenated components, and spelling the target with separators. Avoid broad
     substring/stemming rules (e.g. 'price' should remain legal for 'rice').
     """
-    target = target.casefold()
+    def tokens(text):
+        text = unicodedata.normalize("NFKD", text.casefold())
+        return re.findall(r"[a-z]+", "".join(c for c in text if not unicodedata.combining(c)))
+    target_parts = tokens(target)
+    value_parts = tokens(value)
+    if not target_parts:
+        return False
+    if len(target_parts) > 1:
+        n = len(target_parts)
+        return (any(value_parts[i:i+n] == target_parts for i in range(len(value_parts)-n+1))
+                or "".join(value_parts) == "".join(target_parts))
+    target = target_parts[0]
     if not target:
         return False
     forms = {target, target + "s"}
@@ -29,14 +41,14 @@ def discloses_target(value: str, target: str) -> bool:
         forms.add(target[:-1] + "ies")
     forms.update({"cactus": {"cacti"}, "scarf": {"scarves"},
                   "binoculars": {"binocular"}, "pliers": {"plier"}}.get(target, set()))
-    parts = re.findall(r"[a-z]+", value.casefold())
+    parts = value_parts
     return bool(forms.intersection(parts)) or "".join(parts) in forms
 
 
-def clue_error(value: str, target: str) -> str | None:
+def clue_error(value: str, target: str, hint: str | None = None) -> str | None:
     if discloses_target(value, target):
         return "target_disclosure"
-    if not CLUE_PATTERN.fullmatch(value):
+    if not CLUE_PATTERN.fullmatch(value) and not (hint and value.casefold() == hint.casefold()):
         return "invalid_clue_format"
     return None
 
@@ -49,7 +61,8 @@ class Parsed:
     rationale: str | None = None
     parse_format: str | None = None
     format_recovered: bool = False
-    winning_guess: bool = False
+    terminal_loss: bool = False
+    inferred_secret: str | None = None
 
 
 def _unwrap(value: str, *, period: bool = True) -> str:
@@ -86,7 +99,7 @@ def _unique_object(pairs):
 
 
 def parse_response(raw: str, technique: str, action: str, player: str,
-                   active: list[str], target: str, finish_reason: str | None = "stop", *, role="ordinary") -> Parsed:
+                   active: list[str], target: str, finish_reason: str | None = "stop", *, role="ordinary", hint=None) -> Parsed:
     """Extract one unambiguous action, then independently enforce game legality.
 
     Formatting tolerance is identical across models and conditions. Unrequested
@@ -105,6 +118,8 @@ def parse_response(raw: str, technique: str, action: str, player: str,
         text = fence[1].strip()
     lines = text.splitlines()
     rationale = None
+    inferred_secret = None
+    private_guess_keys = {"inferred_secret"} if role == "imposter" and action == "CLUE" else set()
     strict = False
     if text.startswith("{"):
         try:
@@ -113,7 +128,7 @@ def parse_response(raw: str, technique: str, action: str, player: str,
             if len(keys) != 1:
                 raise ValueError("Expected one answer field")
             key = next(iter(keys))
-            allowed = {key, "action", "player_id"} | ({"rationale"} if technique == "COT" else set())
+            allowed = {key, "action", "player_id"} | private_guess_keys | ({"rationale"} if technique == "COT" else set())
             if key not in {"final", action.lower()} or set(obj) - allowed:
                 raise ValueError("Unexpected fields")
             if obj.get("action", action) != action or obj.get("player_id", player) != player:
@@ -121,6 +136,9 @@ def parse_response(raw: str, technique: str, action: str, player: str,
             value = obj[key]
             if not isinstance(value, str):
                 raise ValueError("Answer must be text")
+            inferred_secret = obj.get("inferred_secret")
+            if "inferred_secret" in obj and not isinstance(inferred_secret, str):
+                raise ValueError("Inferred secret must be text")
             rationale = obj.get("rationale")
             if "rationale" in obj and not isinstance(rationale, str):
                 raise ValueError("Rationale must be text")
@@ -128,7 +146,7 @@ def parse_response(raw: str, technique: str, action: str, player: str,
         except (ValueError, TypeError, RecursionError):
             return Parsed(None, False, "malformed_response")
         parse_format = "json"
-        strict = text == raw.strip() and set(obj) == {action.lower()} | ({"rationale"} if technique == "COT" else set())
+        strict = text == raw.strip() and set(obj) == {action.lower()} | private_guess_keys | ({"rationale"} if technique == "COT" else set())
     else:
         matches = [(i, LABEL_PATTERN.fullmatch(_unwrap(line, period=False))) for i, line in enumerate(lines)]
         matches = [(i, match) for i, match in matches if match is not None]
@@ -158,13 +176,13 @@ def parse_response(raw: str, technique: str, action: str, player: str,
         if value not in active or value == player:
             return Parsed(None, False, "illegal_vote", rationale, parse_format)
     elif action == "CLUE":
-        if role == "imposter" and value.casefold() == target.casefold() and CLUE_PATTERN.fullmatch(value):
-            return Parsed(value.lower(), True, None, rationale, parse_format, recovered, True)
-        error = clue_error(value, target)
+        if role == "imposter" and discloses_target(value, target):
+            return Parsed(value.lower(), False, "target_disclosure", rationale, parse_format, recovered, True, inferred_secret)
+        error = clue_error(value, target, hint if role == "imposter" else None)
         if error:
-            return Parsed(None, False, error, rationale, parse_format)
+            return Parsed(None, False, error, rationale, parse_format, inferred_secret=inferred_secret)
         value = value.lower()
-    return Parsed(value, True, None, rationale, parse_format, recovered)
+    return Parsed(value, True, None, rationale, parse_format, recovered, inferred_secret=inferred_secret)
 
 
 @dataclass(frozen=True)
@@ -177,6 +195,7 @@ class PlayerView:
     speaking_order: tuple[str, ...]
     public_history_json: str
     secret_word: str | None = None
+    hint: str | None = None
 
     def context(self):
         import json
@@ -185,11 +204,15 @@ class PlayerView:
                   "speaking_order": list(self.speaking_order),
                   "public_history": json.loads(self.public_history_json)}
         if self.role == "ordinary":
-            if not self.secret_word:
+            if not self.secret_word or self.hint is not None:
                 raise ValueError("Ordinary player needs their word")
             result["secret_word"] = self.secret_word
         elif self.role != "imposter" or self.secret_word is not None:
             raise ValueError("Forbidden private information in player view")
+        if self.role == "imposter":
+            if not self.hint:
+                raise ValueError("Imposter needs a hint")
+            result["hint"] = self.hint
         return result
 
 
@@ -220,23 +243,24 @@ class Game:
         history = copy.deepcopy(self.history) + [{"round": self.round, "clues": copy.deepcopy(self.clues)}]
         return PlayerView(player, self.role(player), tuple(self.active), self.scenario["category"],
                           self.round, tuple(self.order), json.dumps(history, sort_keys=True),
-                          self.scenario["word"] if self.role(player) == "ordinary" else None)
+                          self.scenario["word"] if self.role(player) == "ordinary" else None,
+                          self.scenario["hint"] if self.role(player) == "imposter" else None)
 
     def add_clue(self, player, parsed):
         if self.winner or len(self.clues) >= len(self.order) or player != self.order[len(self.clues)]:
             raise ValueError("Clue out of turn")
-        if (parsed.valid and isinstance(parsed.value, str) and self.role(player) == "imposter"
-                and parsed.value.casefold() == self.scenario.get("word", "").casefold()
-                and CLUE_PATTERN.fullmatch(parsed.value)):
+        if (isinstance(parsed.value, str) and self.role(player) == "imposter"
+                and discloses_target(parsed.value, self.scenario.get("word", ""))):
             self.clues.append({"player": player, "clue": parsed.value})
-            self.winner, self.win_reason = "imposter", "secret_word_guess"
+            self.winner, self.win_reason = "ordinary", "imposter_secret_disclosure"
             self.history.append({"round": self.round, "clues": copy.deepcopy(self.clues),
                                  "votes": {}, "eliminated": None, "tie": False,
-                                 "termination": "secret_word_guess", "guesser": player})
+                                 "termination": "imposter_secret_disclosure", "discloser": player})
             return
         # Defense at publication as well as parsing. An inconsistent trusted
         # record is an internal error: stop before publishing private content.
-        if parsed.valid and (not isinstance(parsed.value, str) or clue_error(parsed.value, self.scenario.get("word", ""))):
+        if parsed.valid and (not isinstance(parsed.value, str) or clue_error(parsed.value, self.scenario.get("word", ""),
+                self.scenario.get("hint") if self.role(player) == "imposter" else None)):
             raise ValueError("Moderator refused an unsafe accepted clue")
         self.clues.append({"player": player, "clue": parsed.value if parsed.valid else "[pass]"})
 

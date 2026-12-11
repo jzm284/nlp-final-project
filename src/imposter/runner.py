@@ -79,7 +79,8 @@ def prepare(store, run_id, config, split, games, conditions, live, resume=False,
         raise ValueError("Run already exists; use --resume or a new --run-id")
     validate_config(config, live)
     words, demos = load_banks(config["words"], config["demonstrations"])
-    schedule = make_schedule(words, split, games, config["seed"])
+    schedule = make_schedule(words, split, games, config["seed"], **(
+        {"pilot_categories": config["pilot_categories"]} if "pilot_categories" in config else {}))
     fingerprint = protocol_hash(config, words, demos)
     receipt = None
     if live and split == "evaluation":
@@ -100,7 +101,8 @@ def prepare(store, run_id, config, split, games, conditions, live, resume=False,
                 "prompt_hash": digest(Path(__file__).with_name("prompts.py").read_text()),
                 "parser_version": PARSER_VERSION, "prompt_version": PROMPT_VERSION,
                 "response_format": {"type": "json_object"}, "max_action_corrections": 1,
-                "guess_rule": "Exact secret word on the imposter clue turn immediately wins the trial",
+                "sampling_rule": "Uniform category, then uniform pair within split, with replacement; matched across conditions",
+                "guess_rule": "Imposter disclosure of the secret on a clue turn immediately loses, without correction",
                 "word_bank_hash": digest(words), "demonstrations_hash": digest(demos),
                 "protocol_hash": fingerprint, "schedule_hash": digest(schedule), "git_commit": git,
                 "package_versions": versions(), "review_receipt": receipt,
@@ -129,7 +131,7 @@ def game_summary(game, rows, game_id, condition, duration):
                             "vote_opportunities": len(votes), "valid_votes": sum(a["valid"] for a in votes)})
     return {"game_id": game_id, "condition": condition, "scenario_id": game.scenario["scenario_id"],
             "word_id": game.scenario["word_id"], "category": game.scenario["category"],
-            "word": game.scenario["word"], "imposter_id": imposter,
+            "word": game.scenario["word"], "hint": game.scenario["hint"], "imposter_id": imposter,
             "initial_imposter_position": game.scenario["initial_imposter_position"],
             "winner": game.winner, "win_reason": game.win_reason,
             "rounds_played": game.round, "rounds_survived": game.rounds_survived,
@@ -186,7 +188,7 @@ async def play(service, store, scenario, condition, run_id, demos):
                 else:
                     result = await service.call(attempt_prompt, model, technique, vid, game_id)
                     parsed = parse_response(result["raw_response"], technique, action, player, list(view.active_players),
-                                            scenario["word"], result["finish_reason"], role=view.role)
+                                            scenario["word"], result["finish_reason"], role=view.role, hint=view.hint)
                     validation = {**result, **asdict(parsed), "validation_id": vid, "validation_attempt": number,
                                   "action_id": aid, "game_id": game_id, "condition": condition.id,
                                   "scenario_id": scenario["scenario_id"], "round": game.round,
@@ -196,7 +198,7 @@ async def play(service, store, scenario, condition, run_id, demos):
                     # Persist the failed first response before spending on its correction.
                     store.append("validations.jsonl", validation)
                 validations.append(validation)
-                if validation["valid"]:
+                if validation["valid"] or validation.get("terminal_loss"):
                     break
             first, last = validations[0], validations[-1]
             totals = {k: (sum(v[k] for v in validations) if all(v.get(k) is not None for v in validations) else None)
@@ -219,7 +221,7 @@ async def play(service, store, scenario, condition, run_id, demos):
             store.append("actions.jsonl", record)
         rows.append(record)
         return Parsed(record["value"], record["valid"], record["reason"], record["rationale"],
-                      record.get("parse_format"), record.get("format_recovered", False), record.get("winning_guess", False))
+                      record.get("parse_format"), record.get("format_recovered", False), record.get("terminal_loss", False), record.get("inferred_secret"))
 
     while not game.winner:
         for player in game.order:
@@ -228,7 +230,7 @@ async def play(service, store, scenario, condition, run_id, demos):
             if game.winner:
                 break
         if game.winner:
-            break  # No remaining clues or votes after an exact imposter guess.
+            break  # No remaining clues or votes after terminal disclosure.
         # Construct ALL immutable views before starting any vote; commit only after all return.
         players = tuple(game.active)
         views = {p: game.view(p) for p in players}

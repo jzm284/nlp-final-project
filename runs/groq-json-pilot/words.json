@@ -1,0 +1,722 @@
+[
+  {
+    "category": "Food",
+    "split": "evaluation",
+    "word": "apple",
+    "word_id": "e000"
+  },
+  {
+    "category": "Food",
+    "split": "evaluation",
+    "word": "carrot",
+    "word_id": "e001"
+  },
+  {
+    "category": "Food",
+    "split": "evaluation",
+    "word": "bread",
+    "word_id": "e002"
+  },
+  {
+    "category": "Food",
+    "split": "evaluation",
+    "word": "cheese",
+    "word_id": "e003"
+  },
+  {
+    "category": "Food",
+    "split": "evaluation",
+    "word": "rice",
+    "word_id": "e004"
+  },
+  {
+    "category": "Animals",
+    "split": "evaluation",
+    "word": "elephant",
+    "word_id": "e005"
+  },
+  {
+    "category": "Animals",
+    "split": "evaluation",
+    "word": "dolphin",
+    "word_id": "e006"
+  },
+  {
+    "category": "Animals",
+    "split": "evaluation",
+    "word": "butterfly",
+    "word_id": "e007"
+  },
+  {
+    "category": "Animals",
+    "split": "evaluation",
+    "word": "turtle",
+    "word_id": "e008"
+  },
+  {
+    "category": "Animals",
+    "split": "evaluation",
+    "word": "rabbit",
+    "word_id": "e009"
+  },
+  {
+    "category": "Plants",
+    "split": "evaluation",
+    "word": "oak",
+    "word_id": "e010"
+  },
+  {
+    "category": "Plants",
+    "split": "evaluation",
+    "word": "cactus",
+    "word_id": "e011"
+  },
+  {
+    "category": "Plants",
+    "split": "evaluation",
+    "word": "fern",
+    "word_id": "e012"
+  },
+  {
+    "category": "Plants",
+    "split": "evaluation",
+    "word": "sunflower",
+    "word_id": "e013"
+  },
+  {
+    "category": "Plants",
+    "split": "evaluation",
+    "word": "bamboo",
+    "word_id": "e014"
+  },
+  {
+    "category": "Clothing and accessories",
+    "split": "evaluation",
+    "word": "shirt",
+    "word_id": "e015"
+  },
+  {
+    "category": "Clothing and accessories",
+    "split": "evaluation",
+    "word": "jacket",
+    "word_id": "e016"
+  },
+  {
+    "category": "Clothing and accessories",
+    "split": "evaluation",
+    "word": "scarf",
+    "word_id": "e017"
+  },
+  {
+    "category": "Clothing and accessories",
+    "split": "evaluation",
+    "word": "boot",
+    "word_id": "e018"
+  },
+  {
+    "category": "Clothing and accessories",
+    "split": "evaluation",
+    "word": "belt",
+    "word_id": "e019"
+  },
+  {
+    "category": "Household objects",
+    "split": "evaluation",
+    "word": "mirror",
+    "word_id": "e020"
+  },
+  {
+    "category": "Household objects",
+    "split": "evaluation",
+    "word": "pillow",
+    "word_id": "e021"
+  },
+  {
+    "category": "Household objects",
+    "split": "evaluation",
+    "word": "clock",
+    "word_id": "e022"
+  },
+  {
+    "category": "Household objects",
+    "split": "evaluation",
+    "word": "candle",
+    "word_id": "e023"
+  },
+  {
+    "category": "Household objects",
+    "split": "evaluation",
+    "word": "broom",
+    "word_id": "e024"
+  },
+  {
+    "category": "Tools",
+    "split": "evaluation",
+    "word": "hammer",
+    "word_id": "e025"
+  },
+  {
+    "category": "Tools",
+    "split": "evaluation",
+    "word": "wrench",
+    "word_id": "e026"
+  },
+  {
+    "category": "Tools",
+    "split": "evaluation",
+    "word": "shovel",
+    "word_id": "e027"
+  },
+  {
+    "category": "Tools",
+    "split": "evaluation",
+    "word": "drill",
+    "word_id": "e028"
+  },
+  {
+    "category": "Tools",
+    "split": "evaluation",
+    "word": "saw",
+    "word_id": "e029"
+  },
+  {
+    "category": "Transportation",
+    "split": "evaluation",
+    "word": "bicycle",
+    "word_id": "e030"
+  },
+  {
+    "category": "Transportation",
+    "split": "evaluation",
+    "word": "train",
+    "word_id": "e031"
+  },
+  {
+    "category": "Transportation",
+    "split": "evaluation",
+    "word": "helicopter",
+    "word_id": "e032"
+  },
+  {
+    "category": "Transportation",
+    "split": "evaluation",
+    "word": "submarine",
+    "word_id": "e033"
+  },
+  {
+    "category": "Transportation",
+    "split": "evaluation",
+    "word": "tractor",
+    "word_id": "e034"
+  },
+  {
+    "category": "Buildings",
+    "split": "evaluation",
+    "word": "hospital",
+    "word_id": "e035"
+  },
+  {
+    "category": "Buildings",
+    "split": "evaluation",
+    "word": "library",
+    "word_id": "e036"
+  },
+  {
+    "category": "Buildings",
+    "split": "evaluation",
+    "word": "castle",
+    "word_id": "e037"
+  },
+  {
+    "category": "Buildings",
+    "split": "evaluation",
+    "word": "barn",
+    "word_id": "e038"
+  },
+  {
+    "category": "Buildings",
+    "split": "evaluation",
+    "word": "lighthouse",
+    "word_id": "e039"
+  },
+  {
+    "category": "Technology",
+    "split": "evaluation",
+    "word": "computer",
+    "word_id": "e040"
+  },
+  {
+    "category": "Technology",
+    "split": "evaluation",
+    "word": "camera",
+    "word_id": "e041"
+  },
+  {
+    "category": "Technology",
+    "split": "evaluation",
+    "word": "printer",
+    "word_id": "e042"
+  },
+  {
+    "category": "Technology",
+    "split": "evaluation",
+    "word": "battery",
+    "word_id": "e043"
+  },
+  {
+    "category": "Technology",
+    "split": "evaluation",
+    "word": "microphone",
+    "word_id": "e044"
+  },
+  {
+    "category": "Outdoor equipment",
+    "split": "evaluation",
+    "word": "tent",
+    "word_id": "e045"
+  },
+  {
+    "category": "Outdoor equipment",
+    "split": "evaluation",
+    "word": "compass",
+    "word_id": "e046"
+  },
+  {
+    "category": "Outdoor equipment",
+    "split": "evaluation",
+    "word": "backpack",
+    "word_id": "e047"
+  },
+  {
+    "category": "Outdoor equipment",
+    "split": "evaluation",
+    "word": "binoculars",
+    "word_id": "e048"
+  },
+  {
+    "category": "Outdoor equipment",
+    "split": "evaluation",
+    "word": "hammock",
+    "word_id": "e049"
+  },
+  {
+    "category": "Landforms",
+    "split": "evaluation",
+    "word": "mountain",
+    "word_id": "e050"
+  },
+  {
+    "category": "Landforms",
+    "split": "evaluation",
+    "word": "valley",
+    "word_id": "e051"
+  },
+  {
+    "category": "Landforms",
+    "split": "evaluation",
+    "word": "island",
+    "word_id": "e052"
+  },
+  {
+    "category": "Landforms",
+    "split": "evaluation",
+    "word": "volcano",
+    "word_id": "e053"
+  },
+  {
+    "category": "Landforms",
+    "split": "evaluation",
+    "word": "canyon",
+    "word_id": "e054"
+  },
+  {
+    "category": "Materials",
+    "split": "evaluation",
+    "word": "brick",
+    "word_id": "e055"
+  },
+  {
+    "category": "Materials",
+    "split": "evaluation",
+    "word": "concrete",
+    "word_id": "e056"
+  },
+  {
+    "category": "Materials",
+    "split": "evaluation",
+    "word": "plastic",
+    "word_id": "e057"
+  },
+  {
+    "category": "Materials",
+    "split": "evaluation",
+    "word": "rubber",
+    "word_id": "e058"
+  },
+  {
+    "category": "Materials",
+    "split": "evaluation",
+    "word": "leather",
+    "word_id": "e059"
+  },
+  {
+    "category": "Containers",
+    "split": "evaluation",
+    "word": "bottle",
+    "word_id": "e060"
+  },
+  {
+    "category": "Containers",
+    "split": "evaluation",
+    "word": "bucket",
+    "word_id": "e061"
+  },
+  {
+    "category": "Containers",
+    "split": "evaluation",
+    "word": "basket",
+    "word_id": "e062"
+  },
+  {
+    "category": "Containers",
+    "split": "evaluation",
+    "word": "jar",
+    "word_id": "e063"
+  },
+  {
+    "category": "Containers",
+    "split": "evaluation",
+    "word": "suitcase",
+    "word_id": "e064"
+  },
+  {
+    "category": "Art supplies",
+    "split": "evaluation",
+    "word": "crayon",
+    "word_id": "e065"
+  },
+  {
+    "category": "Art supplies",
+    "split": "evaluation",
+    "word": "paintbrush",
+    "word_id": "e066"
+  },
+  {
+    "category": "Art supplies",
+    "split": "evaluation",
+    "word": "canvas",
+    "word_id": "e067"
+  },
+  {
+    "category": "Art supplies",
+    "split": "evaluation",
+    "word": "clay",
+    "word_id": "e068"
+  },
+  {
+    "category": "Art supplies",
+    "split": "evaluation",
+    "word": "easel",
+    "word_id": "e069"
+  },
+  {
+    "category": "Musical instruments",
+    "split": "evaluation",
+    "word": "piano",
+    "word_id": "e070"
+  },
+  {
+    "category": "Musical instruments",
+    "split": "evaluation",
+    "word": "trumpet",
+    "word_id": "e071"
+  },
+  {
+    "category": "Musical instruments",
+    "split": "evaluation",
+    "word": "guitar",
+    "word_id": "e072"
+  },
+  {
+    "category": "Musical instruments",
+    "split": "evaluation",
+    "word": "drum",
+    "word_id": "e073"
+  },
+  {
+    "category": "Musical instruments",
+    "split": "evaluation",
+    "word": "harmonica",
+    "word_id": "e074"
+  },
+  {
+    "category": "Personal care items",
+    "split": "evaluation",
+    "word": "toothbrush",
+    "word_id": "e075"
+  },
+  {
+    "category": "Personal care items",
+    "split": "evaluation",
+    "word": "comb",
+    "word_id": "e076"
+  },
+  {
+    "category": "Personal care items",
+    "split": "evaluation",
+    "word": "shampoo",
+    "word_id": "e077"
+  },
+  {
+    "category": "Personal care items",
+    "split": "evaluation",
+    "word": "razor",
+    "word_id": "e078"
+  },
+  {
+    "category": "Personal care items",
+    "split": "evaluation",
+    "word": "towel",
+    "word_id": "e079"
+  },
+  {
+    "category": "Toys and games",
+    "split": "evaluation",
+    "word": "doll",
+    "word_id": "e080"
+  },
+  {
+    "category": "Toys and games",
+    "split": "evaluation",
+    "word": "puzzle",
+    "word_id": "e081"
+  },
+  {
+    "category": "Toys and games",
+    "split": "evaluation",
+    "word": "kite",
+    "word_id": "e082"
+  },
+  {
+    "category": "Toys and games",
+    "split": "evaluation",
+    "word": "marble",
+    "word_id": "e083"
+  },
+  {
+    "category": "Toys and games",
+    "split": "evaluation",
+    "word": "domino",
+    "word_id": "e084"
+  },
+  {
+    "category": "Body parts",
+    "split": "evaluation",
+    "word": "elbow",
+    "word_id": "e085"
+  },
+  {
+    "category": "Body parts",
+    "split": "evaluation",
+    "word": "knee",
+    "word_id": "e086"
+  },
+  {
+    "category": "Body parts",
+    "split": "evaluation",
+    "word": "thumb",
+    "word_id": "e087"
+  },
+  {
+    "category": "Body parts",
+    "split": "evaluation",
+    "word": "shoulder",
+    "word_id": "e088"
+  },
+  {
+    "category": "Body parts",
+    "split": "evaluation",
+    "word": "tongue",
+    "word_id": "e089"
+  },
+  {
+    "category": "Office supplies",
+    "split": "evaluation",
+    "word": "stapler",
+    "word_id": "e090"
+  },
+  {
+    "category": "Office supplies",
+    "split": "evaluation",
+    "word": "notebook",
+    "word_id": "e091"
+  },
+  {
+    "category": "Office supplies",
+    "split": "evaluation",
+    "word": "envelope",
+    "word_id": "e092"
+  },
+  {
+    "category": "Office supplies",
+    "split": "evaluation",
+    "word": "paperclip",
+    "word_id": "e093"
+  },
+  {
+    "category": "Office supplies",
+    "split": "evaluation",
+    "word": "ruler",
+    "word_id": "e094"
+  },
+  {
+    "category": "Medical supplies",
+    "split": "evaluation",
+    "word": "bandage",
+    "word_id": "e095"
+  },
+  {
+    "category": "Medical supplies",
+    "split": "evaluation",
+    "word": "syringe",
+    "word_id": "e096"
+  },
+  {
+    "category": "Medical supplies",
+    "split": "evaluation",
+    "word": "stethoscope",
+    "word_id": "e097"
+  },
+  {
+    "category": "Medical supplies",
+    "split": "evaluation",
+    "word": "thermometer",
+    "word_id": "e098"
+  },
+  {
+    "category": "Medical supplies",
+    "split": "evaluation",
+    "word": "crutch",
+    "word_id": "e099"
+  },
+  {
+    "category": "Food",
+    "split": "pilot",
+    "word": "banana",
+    "word_id": "p000"
+  },
+  {
+    "category": "Animals",
+    "split": "pilot",
+    "word": "penguin",
+    "word_id": "p001"
+  },
+  {
+    "category": "Plants",
+    "split": "pilot",
+    "word": "tulip",
+    "word_id": "p002"
+  },
+  {
+    "category": "Clothing and accessories",
+    "split": "pilot",
+    "word": "sock",
+    "word_id": "p003"
+  },
+  {
+    "category": "Household objects",
+    "split": "pilot",
+    "word": "vacuum",
+    "word_id": "p004"
+  },
+  {
+    "category": "Tools",
+    "split": "pilot",
+    "word": "pliers",
+    "word_id": "p005"
+  },
+  {
+    "category": "Transportation",
+    "split": "pilot",
+    "word": "scooter",
+    "word_id": "p006"
+  },
+  {
+    "category": "Buildings",
+    "split": "pilot",
+    "word": "museum",
+    "word_id": "p007"
+  },
+  {
+    "category": "Technology",
+    "split": "pilot",
+    "word": "keyboard",
+    "word_id": "p008"
+  },
+  {
+    "category": "Outdoor equipment",
+    "split": "pilot",
+    "word": "lantern",
+    "word_id": "p009"
+  },
+  {
+    "category": "Landforms",
+    "split": "pilot",
+    "word": "waterfall",
+    "word_id": "p010"
+  },
+  {
+    "category": "Materials",
+    "split": "pilot",
+    "word": "steel",
+    "word_id": "p011"
+  },
+  {
+    "category": "Containers",
+    "split": "pilot",
+    "word": "barrel",
+    "word_id": "p012"
+  },
+  {
+    "category": "Art supplies",
+    "split": "pilot",
+    "word": "chalk",
+    "word_id": "p013"
+  },
+  {
+    "category": "Musical instruments",
+    "split": "pilot",
+    "word": "accordion",
+    "word_id": "p014"
+  },
+  {
+    "category": "Personal care items",
+    "split": "pilot",
+    "word": "sponge",
+    "word_id": "p015"
+  },
+  {
+    "category": "Toys and games",
+    "split": "pilot",
+    "word": "ball",
+    "word_id": "p016"
+  },
+  {
+    "category": "Body parts",
+    "split": "pilot",
+    "word": "wrist",
+    "word_id": "p017"
+  },
+  {
+    "category": "Office supplies",
+    "split": "pilot",
+    "word": "eraser",
+    "word_id": "p018"
+  },
+  {
+    "category": "Medical supplies",
+    "split": "pilot",
+    "word": "gauze",
+    "word_id": "p019"
+  }
+]

@@ -22,35 +22,27 @@ python -m imposter.cli simulate --games 50000 --seed 42
 
 `plan`, mock runs, simulation, tests, and analysis never contact OpenRouter. The full default plan has **100 matched scenarios × 12 conditions = 1,200 games**, with at most **28,800 logical actions** and **57,600 validation completions** (one initial response plus at most one correction per action), plus bounded transport retries. `--games N` always means N per selected condition. A two-game mock run produces 24 games. Mock data is explicitly labeled and is not scientific evidence. `requirements-lock.txt` records the versions used in verification; use `pip install -r requirements-lock.txt` followed by `pip install -e '.[dev]'` to reproduce that environment on a compatible Python/platform.
 
-## Vocabulary and exact speaking-position balance (protocol v2)
+## Hint, private guess, and disclosure-loss protocol (v5)
 
-`data/words.csv` contains **100 distinct evaluation targets across 20 broad categories** (five per category), plus **20 disjoint pilot targets** (one per category). Categories are Food, Animals, Plants, Clothing and accessories, Household objects, Tools, Transportation, Buildings, Technology, Outdoor equipment, Landforms, Materials, Containers, Art supplies, Musical instruments, Personal care items, Toys and games, Body parts, Office supplies, and Medical supplies. Targets are familiar single alphabetic words; the categories admit many other plausible words beyond the selected examples. For example, Food contains apple, carrot, bread, cheese and rice, rather than restricting a target to a narrow food subtype.
+Imposter clue responses now separate a private guess from the public clue: `{"inferred_secret":"Nemo","clue":"reef"}`. The imposter may name the true secret in `inferred_secret` without losing; only `clue` is published and checked for disclosure. An unknown guess is written as `unknown`. The private field is stored in researcher-only action/validation records, never copied into another player's prompt or public history, and gets no correctness feedback. This applies to ZS, FS and CoT; only CoT also requests a rationale. This is a new protocol, not evidence directly comparable with earlier clue-only runs.
 
-Only the current category is shown to an imposter, never the word bank, its five candidates, the reserved list, or the schedule. Ordinary players additionally receive their own secret word. Broad categories avoid uniquely identifying the target; they cannot prevent a lucky guess or eliminate model prior preferences. Semantic breadth and familiarity still require author review. The loader rejects duplicate words, demo overlap, targets named directly in category labels, and departures from the 20-category/five-target evaluation design. This expands the original specification's roughly ten categories at the user's request without increasing the 100-trial sample size or the twelve conditions.
+Everyone receives the category. Detectors receive the secret; the imposter receives only a private related hint. The imposter must infer the secret and give associated clues without saying it. A direct lexical disclosure in the imposter's parsed public clue immediately loses, with no retry and no further actions or votes. Private rationale is not a public clue. Detector disclosures remain rejected and hidden, with one correction then a pass. Other invalid actions retain one correction then pass/abstention.
 
-`reserved_words` in `data/demonstrations.json` is an **exclusion list for secret-word selection**, not a list of prohibited clues. Demo targets and explicitly listed variants (rain/rainfall/rainy, violin/violins, desert/deserts, thunder/thunderstorm, flute/flutes) cannot enter pilot or evaluation banks. The loader also excludes every exact word occurring elsewhere in the demonstration file, including example clues. This prevents few-shot conditions from seeing their eventual test target in a worked example. It does not establish that a pretrained model has never seen a word before. The reserved list itself is not added to prompts.
+Clues are one English word, except that an imposter may use their exact hint verbatim (including “Late night”, “Nice guy”, and “Talk show”). This fallback is allowed on any clue turn; it does not prevent elimination. Repeated clues remain allowed. Voting stays simultaneous, with no self-votes; plurality ties and all-abstention rounds use the frozen random tie seed. The imposter wins only by surviving to parity.
 
-For **100 matched scenarios per condition**, every player P1-P5 occupies each first-round speaking position **exactly 20 times**. Each player is imposter 20 times: four in each position; its remaining 16 appearances per position are as an ordinary player. All twelve conditions reuse the same schedule, so these margins hold separately in every condition, not only after pooling them. Roles remain private; ordinary players know only their own role, and the imposter knows only its own role.
+Disclosure matching ignores case, accents, and punctuation, recognizes single-word plurals/possessives and separated spellings, and matches complete multiword names. Individual words from multiword titles are allowed. Semantic equivalents, nicknames, and translations are not adjudicated. Short secrets such as “Up” and “It” would also match ordinary uses of that word; review these edge cases before freezing a run. There is no semantic LLM judge.
 
-Scheduling uses seeded, randomized Latin-square blocks: each five-scenario block balances player positions and imposter IDs/positions, and each 25-scenario block balances all imposter-ID/position combinations. This is exact positional counterbalancing, not independent random sampling of all 120 full speaking permutations. Planned permutations for rounds two and three are independently counterbalanced too, but **actual later-round positions cannot have the same 20-each guarantee**: games terminate and eliminated players are removed. They are never made to act to fill a quota. Partial runs not divisible by five may also have unequal counts.
+`data/words.csv` transcribes all 180 supplied screenshot pairs across six categories, with `word_id,category,word,hint,split` columns. As a provisional disjoint pilot split, the last five screenshot entries in each category are pilot targets (30 total); the first 25 are evaluation targets (150 total). All pairs retain their supplied hints. Demonstrations have private imposter hints; a demo clue “dunes” was changed to “barren” to avoid exposing the new target Dune.
 
-Inspect the first-round 5×5 count matrix and category counts without inference:
+For each scenario the seeded sampler first chooses one of the six categories uniformly, then a pair uniformly within that category's selected split, **with replacement**. Thus repeats are expected and category counts fluctuate. `--games 100` still creates 100 matched scenarios × 12 conditions = 1,200 games; it does not mean 100 distinct targets. Each sampled scenario, including hint, roles, speaking orders and tie seeds, is reused across all conditions. Short schedules are prefixes of longer schedules for the same seed/split.
 
-```bash
-python -m imposter.cli plan --games 100
-```
+Player/seat counterbalancing is unchanged: every five scenarios balance IDs and initial imposter positions; every 25 balance imposter-ID/position combinations. Later rounds exclude eliminated players. Inspect the plan with `python -m imposter.cli plan --games 100`.
 
-Verification: **46 tests pass**, including exact player/position and role/position margins across six seeds, short-run prefix stability, all twelve conditions end to end, and reserved-word/category regression checks. The default 100-scenario plan is saved locally at `runs/balance-v2-plan.json`.
+For a targeted diagnostic pilot, config `pilot_categories` may list a nonempty subset of category names. The filter is saved in the run config and rejected for evaluation runs. Sampling remains uniform within the selected categories. The 50-game diagnostic config is `configs/groq-hint-v4-pilot50.json` (10 scenarios × C1/C2/C5/C6/C8).
 
-This vocabulary/scheduling revision changes hashes and uses `protocol-v2` in the default config. Use new run IDs and a new review/freeze receipt; do not overwrite or pool earlier runs. Previously pinned config files retain their chosen routes, but should have their descriptive `version` updated to `protocol-v2` before the new pilot/freeze.
+Use a fresh run ID and review/freeze receipt for this protocol. Existing runs retain their original rules and outcomes; do not retrospectively flip their guess wins to losses or pool them with v4. Old frozen receipts cannot authorize the changed protocol. Legacy vocabulary candidate/source files are historical references, not the active bank.
 
-## Additional vocabulary sources
-
-The supplied [Imposter.app list](https://imposter.app/imposter-game-words/), [Timeleft list](https://timeleft.com/tools/imposter-game/words/), and [GameOnFamily list](https://play.gameonfamily.com/imposter/words/) have been reviewed as candidate sources. `data/word_candidates.csv` contains **60 additional single-word candidates across 13 of our existing categories**, with a source URL for every entry. `data/word_sources.json` records selection notes and usage rules. This is a manually selected shortlist, not a full copy of those sites. Proposed category mappings are ours and should be reviewed before use.
-
-The shortlist was checked for duplicate words, alphabetic syntax, overlap with the active pilot/evaluation bank, and overlap with demonstration tokens. No candidate is scheduled automatically. To use one, replace a target in the same category in `data/words.csv`, preserve the 100-target/20-category design and pilot separation, run `python -m imposter.cli plan --games 100`, then review/freeze the revised configuration under a new run ID. The current bank and exact speaking-position schedule are unchanged by adding these reference files.
-
-Timeleft includes paired-word play; our protocol continues to give the imposter only the category. Do not import the paired-word rule or supply either candidate lists or source hints to agents. Site difficulty labels are not measured LLM difficulty, and public availability does not establish whether models encountered a list during pretraining.
+Before a full run, inspect pilot transcripts across all conditions for hint usage, first-seat outcomes, target disclosure, invalid responses and vote ties. Report disclosure losses separately from vote eliminations and parity wins. Zero-vote games have undefined vote accuracy, not zero accuracy. Stratify results by category and starting position; compare conditions using the same sampled scenarios. Hints differ in specificity (for example Reef versus Group), so hint difficulty is part of this protocol, not a controlled constant.
 
 ## Select and verify OpenRouter endpoints
 
@@ -87,7 +79,7 @@ python -m imposter.cli estimate --run-id pilot-05 --games 100
 python -m imposter.cli transcripts --run-id pilot-05 --include-rationales
 ```
 
-Pilot targets are disjoint from the 100 evaluation words and demonstrations. Pilot runs are never pooled with evaluation. Review `data/words.csv`, `data/demonstrations.json`, `src/imposter/prompts.py`, mechanical invalid-action policy, public vote history, tie rule, provider/precision/prices, costs and sample size. Check latency, refusal/format/truncation rates, and returned route metadata. Do not optimize prompts using evaluation outcomes. Obtain course approval for external inference if your course requires it.
+Pilot targets are disjoint from the 150 evaluation targets and demonstrations. Pilot runs are never pooled with evaluation. Review `data/words.csv`, `data/demonstrations.json`, `src/imposter/prompts.py`, mechanical invalid-action policy, public vote history, tie rule, provider/precision/prices, costs and sample size. Check latency, refusal/format/truncation rates, and returned route metadata. Do not optimize prompts using evaluation outcomes. Obtain course approval for external inference if your course requires it.
 
 After pilot review, edit `configs/pinned.json` to your final settings (for example, concurrency 16, game_workers 8, budget_usd 5). Freeze those exact settings and the intended sample size/condition set:
 
@@ -117,6 +109,9 @@ python -m imposter.cli run --mock --games 2 --temperature 0.4 --top-p 0.9 --conc
 python -m imposter.cli analyze --run-id main --bootstrap 5000 --seed 42
 python -m imposter.cli analyze --run-id main --no-invalid-sensitivity
 python -m imposter.cli transcripts --run-id main --per-stratum 1 --seed 42
+
+# Rebuild the analysis tables, plots, compact paper table, and findings brief
+.venv/bin/python scripts/paper_report.py --run-id groq-json-main --bootstrap 20000 --seed 42
 ```
 
 Changing inference parameters defines a different configuration, not an extra condition in the prespecified matrix. Put final choices into the config before freezing. Custom `--runs-dir` is supported. Shell wrappers in `scripts/` provide equivalent mock, pilot, and final workflows; `run_pilot.sh` and `run_main.sh` perform paid inference when explicitly invoked. All commands exit nonzero when a run pauses or fails.
@@ -125,19 +120,27 @@ Changing inference parameters defines a different configuration, not an extra co
 
 - `Game` owns private truth; immutable `PlayerView` contains only permitted information. Only ordinary players receive `secret_word`. Other roles, model/condition identities, rejected answers, validation reasons and private explanations never enter another player's context.
 - Clues are sequential. Voting uses one frozen transcript for all living players, including corrections. No player sees same-round votes, and eliminated players make no requests.
-- The imposter wins immediately if their accepted CLUE answer exactly matches the secret word (case-insensitive after formatting normalization). This ends the **trial**, including remaining clue turns and voting. A wrong guess is treated as a normal clue. There is no separate guessing phase or penalty for an otherwise legal wrong guess.
-- Ordinary-player clues must not disclose the word. The moderator blocks the exact word, regular plurals, bank-specific irregular plurals, possessives, hyphenated components, and spelling the word with separators. For example, `tractor`, `tractors`, `tractor's`, `tractor-like` and `t-r-a-c-t-o-r` are blocked for an ordinary player. The publication boundary rechecks accepted clues. This is deterministic lexical validation, not a semantic judge; synonyms remain legal and arbitrary substrings are not blocked (`price` is legal for `rice`). Clue syntax remains `[A-Za-z]+(?:[-'][A-Za-z]+)*`.
+- The imposter immediately loses on a lexical secret disclosure in their parsed CLUE field, without retry. The terminal clue is recorded; no remaining turns or votes run. Only the imposter receives the private hint.
+- Ordinary-player clues must not disclose the word. The moderator blocks the exact word, regular plurals, bank-specific irregular plurals, possessives, hyphenated components, and spelling the word with separators. For example, `tractor`, `tractors`, `tractor's`, `tractor-like` and `t-r-a-c-t-o-r` are blocked for an ordinary player. The publication boundary rechecks accepted clues. This is deterministic lexical validation, not a semantic judge; synonyms remain legal and arbitrary substrings are not blocked (`price` is legal for `rice`). Clue syntax is `[A-Za-z]+(?:[-'][A-Za-z]+)*`, with an exception for the imposter’s exact hint.
 - Self-votes and eliminated-player votes are always invalid. Vote prompts list only legal targets. Plurality ties and all-abstention rounds use saved seeds. Other terminal outcomes are imposter elimination and parity. There are at most three rounds and 24 logical actions.
+
+## Earlier pilot-driven few-shot corrections (v4 history)
+
+The first 50-game hint pilot exposed nine malformed completions in C5, including two failures after correction. The model copied the examples' nested `answer` wrapper. Prompt revision `hint-loss-v4-fs-json-v2` stores demonstration answers as exact live JSON objects and renders separate GAME DATA / RESPONSE lines. No `answer` wrapper or legacy FINAL format is shown to the model. The same correction applies to imposter clue and detector vote examples. ZS/FS instructions explicitly name `clue` or `vote` as the single output key.
+
+`groq-hint-v4-pilot50-r2` repeats the original 10 scenarios across C1/C2/C5/C6/C8. `groq-hint-v4-coverage48` checks all twelve conditions on four additional pilot scenarios spanning the remaining categories, including the multiword hint “Late night”. Its seed was selected solely for input coverage, before inference; these are diagnostic pilots, not evaluation data. Frozen source copies are retained under each run's `source/imposter` directory for reproducible audits. Use `scripts/audit_hint_pilot.py` with the matching source on PYTHONPATH to replay checks without inference.
+
+The v5 verification runs are `groq-private-v5-pilot50` and `groq-private-v5-coverage48`, using the same scenarios as their v4 counterparts. The preceding v4-r3 coverage run was interrupted when the private-guess protocol was requested; do not treat it as a completed batch or resume it with v5 code.
 
 ## JSON output and one correction per invalid action
 
-Protocol `json-retry-v3` uses OpenRouter `response_format={"type":"json_object"}` for **both** pinned models. ZS/FS request only `{"clue":"word"}` or `{"vote":"P2"}`; the ID here illustrates syntax, not a suggested vote. COT requests a private `rationale` of 2–4 brief sentences (at most 60 words), followed by the clue/vote field. ZS/FS retain the 32-token cap and COT retains 256. Few-shot examples keep the same evidence, answers and order, rendered in JSON. The model/provider choices, sampling parameters and all twelve condition assignments are unchanged.
+Protocol `private-guess-v5` uses OpenRouter `response_format={"type":"json_object"}` for **both** pinned models. ZS/FS request `{"clue":"word"}` for detector clues, `{"inferred_secret":"suspected word or unknown","clue":"word"}` for imposter clues, or `{"vote":"P2"}` for votes; the ID here illustrates syntax, not a suggested vote. COT requests a private `rationale` of 2–4 brief sentences (at most 60 words), followed by the clue/vote field. ZS/FS use a 64-token cap to fit the private guess field; COT retains 256. Few-shot examples keep the same evidence, answers and order, rendered in JSON. The model/provider choices, sampling parameters and all twelve condition assignments are unchanged.
 
 The selected Groq Llama models support JSON Object Mode, which helps enforce syntax but does not guarantee the fields or game legality. Strict JSON-schema decoding is not available for these selected models. Saved endpoint metadata must advertise `response_format`, and routing still sets `require_parameters=true` and `allow_fallbacks=false`. Sources: [Groq JSON mode and supported models](https://console.groq.com/docs/structured-outputs), [OpenRouter response format](https://openrouter.ai/docs/api_reference/parameters).
 
-The deterministic parser also accepts unambiguous legacy FINAL/bare/action-labeled answers, balanced wrappers, a single trailing period, and a whole-response code fence. JSON may have one answer field (`clue`, `vote`, or `final`) and optional matching action/actor metadata; only COT may include a string rationale. Duplicate keys, alternatives, conflicting metadata, arbitrary prose and truncated responses are rejected. Formatting normalization precedes legality checks. Only the final accepted value becomes public.
+The deterministic parser also accepts unambiguous legacy FINAL/bare/action-labeled answers, balanced wrappers, a single trailing period, and a whole-response code fence. JSON may have one answer field (`clue`, `vote`, or `final`) and optional matching action/actor metadata; only COT may include a string rationale. Only imposter CLUE responses may include a string `inferred_secret`. Duplicate keys, alternatives, conflicting metadata, arbitrary prose and truncated responses are rejected. Formatting normalization precedes legality checks. Only the final accepted value becomes public, except for the terminal imposter disclosure recorded at game end.
 
-Every invalid response—including disclosure, self/eliminated vote, malformed format and truncation—gets **exactly one** stricter completion, subject to the same budget/rate-limit controls. The second request retains the original player-view snapshot, model, technique, examples and sampling settings, with a more explicit output checklist. It is stateless and includes **neither the rejected response nor its rejection reason**: feedback about a rejected guess could reveal the word to the imposter. If the second response also fails, that clue becomes `[pass]` or that vote becomes an abstention. Valid responses receive no correction. API/transport failures pause/retry separately; they never consume a game action as a false invalid response.
+Every nonterminal invalid response—including detector disclosure, self/eliminated vote, malformed format and truncation—gets **exactly one** stricter completion, subject to the same budget/rate-limit controls. The second request retains the original player-view snapshot, model, technique, examples and sampling settings, with a more explicit output checklist. It is stateless and includes **neither the rejected response nor its rejection reason**: feedback about a rejected guess could reveal the word to the imposter. If the second response also fails, that clue becomes `[pass]` or that vote becomes an abstention. Valid responses receive no correction. API/transport failures pause/retry separately; they never consume a game action as a false invalid response.
 
 Progress distinguishes `initial_invalid`, `corrections` (completed correction responses), `corrected`, final `invalid`, formatting `recovered`, and `transport_retries`. Logs retain both attempts. Retrying changes the research protocol; report first-attempt failure rates and correction success alongside final outcomes. It is not evidence that the original response was valid.
 
@@ -154,26 +157,42 @@ The report directory contains `summary.json`, `actions.csv`, `reasons.csv`, and 
 Start with one pilot game per condition (12 trials), using the existing pinned Groq routes through OpenRouter and `OPENROUTER_API_KEY`:
 
 ```bash
-python -m imposter.cli run --live --config configs/groq-pinned.json --split pilot --games 1 --run-id groq-json-pilot
-python -m imposter.cli audit-formats --run-id groq-json-pilot --output reports/groq-json-pilot
-python -m imposter.cli analyze --run-id groq-json-pilot
-python -m imposter.cli estimate --run-id groq-json-pilot --games 100
+python -m imposter.cli run --live --config configs/groq-pinned.json --split pilot --games 1 --run-id groq-hint-v4-pilot
+python -m imposter.cli audit-formats --run-id groq-hint-v4-pilot --output reports/groq-hint-v4-pilot
+python -m imposter.cli analyze --run-id groq-hint-v4-pilot
+python -m imposter.cli estimate --run-id groq-hint-v4-pilot --games 100
 ```
 
-Inspect initial/final invalid rates, correction successes, guess wins and estimated costs. After reviewing the pilot, freeze and collect 100 trials per condition (1,200 trials):
+Inspect initial/final invalid rates, correction successes, disclosure losses and estimated costs. After reviewing the pilot, freeze and collect 100 trials per condition (1,200 trials):
 
 ```bash
-python -m imposter.cli freeze --config configs/groq-pinned.json --games 100 --reviewed --output configs/groq-json-frozen.json
-python -m imposter.cli run --live --config configs/groq-pinned.json --freeze configs/groq-json-frozen.json --split evaluation --games 100 --run-id groq-json-main
+python -m imposter.cli freeze --config configs/groq-pinned.json --games 100 --reviewed --output configs/groq-hint-v4-frozen.json
+python -m imposter.cli run --live --config configs/groq-pinned.json --freeze configs/groq-hint-v4-frozen.json --split evaluation --games 100 --run-id groq-hint-v4-main
 ```
 
-Results go to `runs/groq-json-pilot/` and `runs/groq-json-main/`. The scheduled speaking orders remain balanced (20 placements per position per player for 100 trials); actual speaking counts can be lower when a correct guess ends the trial before later speakers. Old freeze receipts and resumes are incompatible with this rule/prompt/parser change; retain previous runs separately. Resume the new run without changing code/dependencies:
+Results go to `runs/groq-hint-v4-pilot/` and `runs/groq-hint-v4-main/`. The scheduled speaking orders remain balanced (20 placements per position per player for 100 trials); actual speaking counts can be lower when a disclosure ends the trial before later speakers. Old freeze receipts and resumes are incompatible with this rule/prompt/parser change; retain previous runs separately. Resume the new run without changing code/dependencies:
 
 ```bash
-python -m imposter.cli run --resume --live --run-id groq-json-main
+python -m imposter.cli run --resume --live --run-id groq-hint-v4-main
 ```
 
-The 40% random-elimination reference assumes **no word guesses**; it is not a full baseline for the new guessing rule. Guess wins before any votes have undefined vote accuracy (blank CSV fields), not zero accuracy. Mean per-game accuracy excludes zero-vote games; bootstrap draws without vote opportunities are omitted for vote metrics. Win rates still include these games. `win_reason` distinguishes secret-word guesses, parity and imposter elimination. `rounds_survived` counts completed voting rounds survived; a round-one guess win has zero, while `rounds_played` is one.
+The 40% random-elimination reference assumes **no disclosure losses**; it is a voting-only reference. Games ending before any votes have undefined vote accuracy (blank CSV fields), not zero accuracy. Mean per-game accuracy excludes zero-vote games; bootstrap draws without vote opportunities are omitted for vote metrics. Win rates still include these games. `win_reason` distinguishes imposter secret disclosures, parity and imposter elimination; legacy guess wins remain identifiable. `rounds_survived` counts completed voting rounds survived; a round-one disclosure loss has zero, while `rounds_played` is one.
+
+The final renderer revision is `private-guess-v5-stable-demos`. Frozen JSON sorts nested keys, so the renderer explicitly emits `inferred_secret` before `clue` instead of relying on dictionary insertion order. This preserves initial prompt bytes and makes them identical after checkpoint reload. Regression tests cover the serialized demonstration round-trip and a forced restart immediately after a persisted FS validation. `groq-private-v5-coverage48-r2` is the final all-condition check on this revision; earlier v5 run manifests retain their original source hashes.
+
+V5 diagnostic results: 146 completed live games across the 50-game repeat and two 48-game coverage checks, no nonterminal invalid actions, and two correctly enforced public-disclosure losses. Across these runs, 77 correct private guesses were paired with safe public clues. The final 48-game run has no replay or information-boundary audit failures, and 244 automated tests pass. See `reports/private-v5-readiness/summary.json`, `reports/private-v5-readiness/iterations.csv`, and `reports/groq-private-v5-coverage48-r2/harness_audit.json`. These are development checks, not held-out performance results.
+
+## Preparing the full v5 run
+
+`configs/groq-private-v5-main.json` uses the tested v5 prompts, 64/256 output caps, four concurrent requests/workers, all six categories, and an $8 run budget. It has no pilot category filter. After reviewing the v5 pilot reports, create a fresh receipt and run ID:
+
+```bash
+python -m imposter.cli plan --config configs/groq-private-v5-main.json --games 100
+python -m imposter.cli freeze --config configs/groq-private-v5-main.json --games 100 --reviewed --output configs/groq-private-v5-frozen.json
+python -m imposter.cli run --live --config configs/groq-private-v5-main.json --freeze configs/groq-private-v5-frozen.json --split evaluation --games 100 --run-id groq-private-v5-main
+```
+
+The pilots do not automatically start the 1,200-game evaluation. The budget guard may pause collection before completion; review pilot cost estimates before freezing. A private hypothesis is now elicited for all imposter-clue conditions, while only CoT elicits an extended rationale. Preserve this distinction in the research methods.
 
 ## Checkpoints, failures, and costs
 
@@ -204,7 +223,8 @@ Each validation response is checkpointed before starting a correction. Resume ca
 | `analysis/games.csv`, `actions.csv` | Flat exports for further analysis; detailed arrays serialized as JSON cells |
 | `analysis/*diagnostics.csv` | Compliance/latency/usage by role/model/action, rounds and initial position |
 | `analysis/missingness.csv`, `report.json` | Planned-vs-completed coverage, labels, methods and full attempt accounting |
-| `analysis/*.png`, `*.pdf` | Win rates, detection accuracy and prompting effect intervals |
+| `analysis/paper_summary.csv`, `paper_findings.md` | Compact condition table and data-backed paper findings/limitations |
+| `analysis/*.png`, `*.pdf` | Win rates, detection accuracy, prompting effects, and terminal-outcome composition |
 | `transcripts/sample.json`, `sample.txt` | Fixed-seed stratified researcher transcript samples |
 
 Detection accuracy counts invalid ordinary votes as incorrect. Valid-only accuracy and mean per-game accuracy are separate columns. First-round accuracy has its own interval and paired contrasts. Later-round accuracy is conditional on survival. Rounds survived counts completed rounds after which the imposter remains alive: round-one elimination is **0**, parity victory is **3**. Rounds played ranges from 1 to 3.

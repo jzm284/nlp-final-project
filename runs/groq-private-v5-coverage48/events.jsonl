@@ -1,0 +1,59 @@
+{"effective_concurrency": 4, "event": "transport_session", "settings": {"max_concurrency": 12, "max_cooldown_seconds": 300.0, "max_interval_seconds": 10.0, "min_interval_seconds": 0.1, "rate_limit_cooldown_seconds": 60.0}, "timestamp": "2026-12-11T01:19:24.048850+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-000/C4", "timestamp": "2026-12-11T01:19:24.049328+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-000/C2", "timestamp": "2026-12-11T01:19:24.356044+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-000/C7", "timestamp": "2026-12-11T01:19:24.361193+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-000/C5", "timestamp": "2026-12-11T01:19:24.363708+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-000/C11", "timestamp": "2026-12-11T01:19:32.527813+00:00"}
+{"action_id": "groq-private-v5-coverage48/pilot-000/C2/r3/CLUE/P3", "cooldown_seconds": 1.4, "cooldown_until_unix": 1796951978.1241636, "error_metadata": {"limit_source": "upstream_provider_shared_pool", "provider_name": "Groq"}, "event": "rate_limit_cooldown", "http_status": 429, "interval_seconds": 0.2, "model": "70B", "provider": "Groq", "rate_limit_count": 1, "reason": "429", "retry_attempt": 1, "scope": "global", "timestamp": "2026-12-11T01:19:36.712697+00:00"}
+{"action_id": "groq-private-v5-coverage48/pilot-000/C2/r3/CLUE/P3", "delay_seconds": 1.4120393504877073, "error_metadata": {"limit_source": "upstream_provider_shared_pool", "provider_name": "Groq"}, "event": "transport_retry_scheduled", "http_status": 429, "model": "70B", "retry_attempt": 2, "timestamp": "2026-12-11T01:19:36.712858+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-000/C6", "timestamp": "2026-12-11T01:19:38.935881+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-000/C10", "timestamp": "2026-12-11T01:19:39.847998+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-000/C1", "timestamp": "2026-12-11T01:19:40.531050+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-000/C9", "timestamp": "2026-12-11T01:19:40.602335+00:00"}
+{"action_id": "groq-private-v5-coverage48/pilot-000/C10/r1/CLUE/P5", "cooldown_seconds": 1.3, "cooldown_until_unix": 1796951983.6414897, "error_metadata": {"limit_source": "upstream_provider_shared_pool", "provider_name": "Groq"}, "event": "rate_limit_cooldown", "http_status": 429, "interval_seconds": 0.2, "model": "70B", "provider": "Groq", "rate_limit_count": 1, "reason": "429", "retry_attempt": 1, "scope": "global", "timestamp": "2026-12-11T01:19:42.317577+00:00"}
+{"action_id": "groq-private-v5-coverage48/pilot-000/C10/r1/CLUE/P5", "delay_seconds": 1.3249661875714858, "error_metadata": {"limit_source": "upstream_provider_shared_pool", "provider_name": "Groq"}, "event": "transport_retry_scheduled", "http_status": 429, "model": "70B", "retry_attempt": 2, "timestamp": "2026-12-11T01:19:42.317799+00:00"}
+{"action_id": "groq-private-v5-coverage48/pilot-000/C9/r1/CLUE/P5", "cooldown_seconds": 2.0, "cooldown_until_unix": 1796951984.3700376, "error_metadata": {"limit_source": "upstream_provider_shared_pool", "provider_name": "Groq"}, "event": "rate_limit_cooldown", "http_status": 429, "interval_seconds": 0.4, "model": "70B", "provider": "Groq", "rate_limit_count": 2, "reason": "429", "retry_attempt": 1, "scope": "global", "timestamp": "2026-12-11T01:19:42.370803+00:00"}
+{"action_id": "groq-private-v5-coverage48/pilot-000/C9/r1/CLUE/P5", "delay_seconds": 1.6910071894501901, "error_metadata": {"limit_source": "upstream_provider_shared_pool", "provider_name": "Groq"}, "event": "transport_retry_scheduled", "http_status": 429, "model": "70B", "retry_attempt": 2, "timestamp": "2026-12-11T01:19:42.370964+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-000/C12", "timestamp": "2026-12-11T01:19:50.289213+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-000/C8", "timestamp": "2026-12-11T01:19:52.449147+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-000/C3", "timestamp": "2026-12-11T01:19:58.528688+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-001/C8", "timestamp": "2026-12-11T01:19:58.798478+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-001/C12", "timestamp": "2026-12-11T01:20:02.208853+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-001/C3", "timestamp": "2026-12-11T01:20:03.802244+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-001/C5", "timestamp": "2026-12-11T01:20:06.256681+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-001/C9", "timestamp": "2026-12-11T01:20:12.958737+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-001/C7", "timestamp": "2026-12-11T01:20:12.963939+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-001/C11", "timestamp": "2026-12-11T01:20:14.292281+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-001/C2", "timestamp": "2026-12-11T01:20:15.093464+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-001/C6", "timestamp": "2026-12-11T01:20:17.934028+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-001/C10", "timestamp": "2026-12-11T01:20:22.348515+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-001/C1", "timestamp": "2026-12-11T01:20:22.830955+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-001/C4", "timestamp": "2026-12-11T01:20:23.874512+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-002/C6", "timestamp": "2026-12-11T01:20:25.036334+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-002/C8", "timestamp": "2026-12-11T01:20:28.032560+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-002/C2", "timestamp": "2026-12-11T01:20:30.853781+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-002/C10", "timestamp": "2026-12-11T01:20:33.784343+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-002/C9", "timestamp": "2026-12-11T01:20:39.123916+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-002/C1", "timestamp": "2026-12-11T01:20:42.158404+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-002/C11", "timestamp": "2026-12-11T01:20:43.298701+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-002/C3", "timestamp": "2026-12-11T01:20:47.776667+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-002/C4", "timestamp": "2026-12-11T01:20:54.466186+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-002/C5", "timestamp": "2026-12-11T01:20:55.361802+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-002/C12", "timestamp": "2026-12-11T01:20:57.818134+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-002/C7", "timestamp": "2026-12-11T01:21:01.006229+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-003/C8", "timestamp": "2026-12-11T01:21:06.993904+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-003/C3", "timestamp": "2026-12-11T01:21:07.678506+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-003/C2", "timestamp": "2026-12-11T01:21:11.936396+00:00"}
+{"action_id": "groq-private-v5-coverage48/pilot-003/C3/r1/VOTE/P4", "cooldown_seconds": 1.1, "cooldown_until_unix": 1796952073.0549479, "error_metadata": {"limit_source": "upstream_provider_shared_pool", "provider_name": "Groq"}, "event": "rate_limit_cooldown", "http_status": 429, "interval_seconds": 0.2, "model": "70B", "provider": "Groq", "rate_limit_count": 1, "reason": "429", "retry_attempt": 1, "scope": "global", "timestamp": "2026-12-11T01:21:11.986125+00:00"}
+{"action_id": "groq-private-v5-coverage48/pilot-003/C3/r1/VOTE/P4", "delay_seconds": 1.0697393614761164, "error_metadata": {"limit_source": "upstream_provider_shared_pool", "provider_name": "Groq"}, "event": "transport_retry_scheduled", "http_status": 429, "model": "70B", "retry_attempt": 2, "timestamp": "2026-12-11T01:21:11.986407+00:00"}
+{"action_id": "groq-private-v5-coverage48/pilot-003/C3/r1/VOTE/P3", "cooldown_seconds": 2.0, "cooldown_until_unix": 1796952074.3001418, "error_metadata": {"limit_source": "upstream_provider_shared_pool", "provider_name": "Groq"}, "event": "rate_limit_cooldown", "http_status": 429, "interval_seconds": 0.4, "model": "70B", "provider": "Groq", "rate_limit_count": 2, "reason": "429", "retry_attempt": 1, "scope": "global", "timestamp": "2026-12-11T01:21:12.301027+00:00"}
+{"action_id": "groq-private-v5-coverage48/pilot-003/C3/r1/VOTE/P3", "delay_seconds": 1.0199588475843377, "error_metadata": {"limit_source": "upstream_provider_shared_pool", "provider_name": "Groq"}, "event": "transport_retry_scheduled", "http_status": 429, "model": "70B", "retry_attempt": 2, "timestamp": "2026-12-11T01:21:12.301302+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-003/C9", "timestamp": "2026-12-11T01:21:17.723281+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-003/C12", "timestamp": "2026-12-11T01:21:17.745458+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-003/C4", "timestamp": "2026-12-11T01:21:19.780836+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-003/C5", "timestamp": "2026-12-11T01:21:22.502252+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-003/C10", "timestamp": "2026-12-11T01:21:29.334001+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-003/C6", "timestamp": "2026-12-11T01:21:31.326330+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-003/C11", "timestamp": "2026-12-11T01:21:32.960041+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-003/C7", "timestamp": "2026-12-11T01:21:36.084526+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-private-v5-coverage48/pilot-003/C1", "timestamp": "2026-12-11T01:21:42.374770+00:00"}

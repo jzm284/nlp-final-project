@@ -1,0 +1,5 @@
+{
+  "cooldown_until_unix": 0,
+  "interval_seconds": 10.0,
+  "rate_limit_count": 21
+}

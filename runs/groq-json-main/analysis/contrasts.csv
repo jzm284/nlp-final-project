@@ -1,0 +1,52 @@
+contrast,conditions,weights,metric,label,matched_n,effect,ci_low,ci_high,missing_from_full_match,interpretation
+imposter_8B_opponents,"[""C4"", ""C1""]","[1, -1]",win_rate,LIVE / evaluation / complete,100,0.08999999999999997,-0.020000000000000018,0.19999999999999996,0,Positive favors imposter
+imposter_8B_opponents,"[""C4"", ""C1""]","[1, -1]",vote_accuracy,LIVE / evaluation / complete,100,0.01391900603645313,-0.032656384857705945,0.060766148147666545,0,Positive favors detection
+imposter_8B_opponents,"[""C4"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / evaluation / complete,100,0.011494252873563232,-0.038406499322595204,0.0610125384543098,0,Positive favors detection
+imposter_70B_opponents,"[""C2"", ""C3""]","[1, -1]",win_rate,LIVE / evaluation / complete,100,0.35,0.24,0.45999999999999996,0,Positive favors imposter
+imposter_70B_opponents,"[""C2"", ""C3""]","[1, -1]",vote_accuracy,LIVE / evaluation / complete,100,-0.1363897457717264,-0.20075447439078148,-0.07380797156670586,0,Positive favors detection
+imposter_70B_opponents,"[""C2"", ""C3""]","[1, -1]",first_round_accuracy,LIVE / evaluation / complete,100,-0.062326227988878574,-0.12912834119496858,0.003578135968388365,0,Positive favors detection
+ordinary_8B_imposter,"[""C3"", ""C1""]","[1, -1]",win_rate,LIVE / evaluation / complete,100,-0.010000000000000009,-0.13,0.11999999999999994,0,Positive favors imposter
+ordinary_8B_imposter,"[""C3"", ""C1""]","[1, -1]",vote_accuracy,LIVE / evaluation / complete,100,-0.0020598062345065227,-0.059451071960949294,0.05496434861846077,0,Positive favors detection
+ordinary_8B_imposter,"[""C3"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / evaluation / complete,100,-0.0607949037529428,-0.14825581395348836,0.02534164818920892,0,Positive favors detection
+ordinary_70B_imposter,"[""C2"", ""C4""]","[1, -1]",win_rate,LIVE / evaluation / complete,100,0.25,0.1499999999999999,0.36,0,Positive favors imposter
+ordinary_70B_imposter,"[""C2"", ""C4""]","[1, -1]",vote_accuracy,LIVE / evaluation / complete,100,-0.15236855804268606,-0.22825691080151972,-0.0763049533705126,0,Positive favors detection
+ordinary_70B_imposter,"[""C2"", ""C4""]","[1, -1]",first_round_accuracy,LIVE / evaluation / complete,100,-0.1346153846153846,-0.2266865079365079,-0.044297965687881,0,Positive favors detection
+homogeneous_descriptive,"[""C2"", ""C1""]","[1, -1]",win_rate,LIVE / evaluation / complete,100,0.33999999999999997,0.22999999999999998,0.45000000000000007,0,Positive favors imposter
+homogeneous_descriptive,"[""C2"", ""C1""]","[1, -1]",vote_accuracy,LIVE / evaluation / complete,100,-0.13844955200623293,-0.21165877903248134,-0.06461542362298896,0,Positive favors detection
+homogeneous_descriptive,"[""C2"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / evaluation / complete,100,-0.12312113174182138,-0.20977810336608216,-0.03463016976506854,0,Positive favors detection
+imposter_FS_8B,"[""C5"", ""C1""]","[1, -1]",win_rate,LIVE / evaluation / complete,100,-0.13000000000000006,-0.24,-0.020000000000000018,0,Positive favors imposter
+imposter_FS_8B,"[""C5"", ""C1""]","[1, -1]",vote_accuracy,LIVE / evaluation / complete,100,0.049707441240316896,0.003851426358868056,0.09581218502267302,0,Positive favors detection
+imposter_FS_8B,"[""C5"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / evaluation / complete,100,0.05978970741901776,-0.0002986144290492154,0.12090264712415034,0,Positive favors detection
+imposter_COT_8B,"[""C6"", ""C1""]","[1, -1]",win_rate,LIVE / evaluation / complete,100,-0.07000000000000006,-0.18000000000000005,0.040000000000000036,0,Positive favors imposter
+imposter_COT_8B,"[""C6"", ""C1""]","[1, -1]",vote_accuracy,LIVE / evaluation / complete,100,0.018532935645316218,-0.029280044961858383,0.06423084520290716,0,Positive favors detection
+imposter_COT_8B,"[""C6"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / evaluation / complete,100,-0.019061302681992326,-0.07392422180738609,0.036020064617679474,0,Positive favors detection
+detector_FS_8B,"[""C7"", ""C1""]","[1, -1]",win_rate,LIVE / evaluation / complete,100,-0.08000000000000007,-0.2,0.040000000000000036,0,Positive favors imposter
+detector_FS_8B,"[""C7"", ""C1""]","[1, -1]",vote_accuracy,LIVE / evaluation / complete,100,0.03411262722787678,-0.021181447985994577,0.08764136523674289,0,Positive favors detection
+detector_FS_8B,"[""C7"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / evaluation / complete,100,0.020215183106121387,-0.053765168768199166,0.09483299999145704,0,Positive favors detection
+detector_COT_8B,"[""C8"", ""C1""]","[1, -1]",win_rate,LIVE / evaluation / complete,100,-0.040000000000000036,-0.16000000000000003,0.07999999999999996,0,Positive favors imposter
+detector_COT_8B,"[""C8"", ""C1""]","[1, -1]",vote_accuracy,LIVE / evaluation / complete,100,0.023033906855431663,-0.027007079715364684,0.07407431613981427,0,Positive favors detection
+detector_COT_8B,"[""C8"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / evaluation / complete,100,0.05225512243878064,-0.019580891567153185,0.12239595926015472,0,Positive favors detection
+imposter_FS_70B,"[""C9"", ""C2""]","[1, -1]",win_rate,LIVE / evaluation / complete,100,0.010000000000000009,-0.06000000000000005,0.08000000000000007,0,Positive favors imposter
+imposter_FS_70B,"[""C9"", ""C2""]","[1, -1]",vote_accuracy,LIVE / evaluation / complete,100,0.03683984542722196,-0.020211959975486193,0.09677986985236232,0,Positive favors detection
+imposter_FS_70B,"[""C9"", ""C2""]","[1, -1]",first_round_accuracy,LIVE / evaluation / complete,100,0.051282051282051266,-0.015453669971333015,0.12185265979814949,0,Positive favors detection
+imposter_COT_70B,"[""C10"", ""C2""]","[1, -1]",win_rate,LIVE / evaluation / complete,100,-0.010000000000000009,-0.08000000000000007,0.06000000000000005,0,Positive favors imposter
+imposter_COT_70B,"[""C10"", ""C2""]","[1, -1]",vote_accuracy,LIVE / evaluation / complete,100,0.02575298160501313,-0.029129423863170734,0.08177891588492645,0,Positive favors detection
+imposter_COT_70B,"[""C10"", ""C2""]","[1, -1]",first_round_accuracy,LIVE / evaluation / complete,100,0.0030364372469635498,-0.05506103989401404,0.06190593671679188,0,Positive favors detection
+detector_FS_70B,"[""C11"", ""C2""]","[1, -1]",win_rate,LIVE / evaluation / complete,100,-0.050000000000000044,-0.1299999999999999,0.020000000000000018,0,Positive favors imposter
+detector_FS_70B,"[""C11"", ""C2""]","[1, -1]",vote_accuracy,LIVE / evaluation / complete,100,0.07485805132863954,-0.0036116856087131852,0.15520973152665912,0,Positive favors detection
+detector_FS_70B,"[""C11"", ""C2""]","[1, -1]",first_round_accuracy,LIVE / evaluation / complete,100,0.08272859216255443,-0.01472865086504662,0.17947867608581897,0,Positive favors detection
+detector_COT_70B,"[""C12"", ""C2""]","[1, -1]",win_rate,LIVE / evaluation / complete,100,0.0,-0.07000000000000006,0.07000000000000006,0,Positive favors imposter
+detector_COT_70B,"[""C12"", ""C2""]","[1, -1]",vote_accuracy,LIVE / evaluation / complete,100,0.05358056265984654,-0.021894735464966116,0.12927431130933487,0,Positive favors detection
+detector_COT_70B,"[""C12"", ""C2""]","[1, -1]",first_round_accuracy,LIVE / evaluation / complete,100,0.07211538461538461,-0.020097005742411814,0.16140890225925428,0,Positive favors detection
+imposter_FS_model_difference,"[""C9"", ""C2"", ""C5"", ""C1""]","[1, -1, -1, 1]",win_rate,LIVE / evaluation / complete,100,0.14000000000000007,0.010000000000000009,0.2700000000000001,0,Positive favors imposter
+imposter_FS_model_difference,"[""C9"", ""C2"", ""C5"", ""C1""]","[1, -1, -1, 1]",vote_accuracy,LIVE / evaluation / complete,100,-0.012867595813094934,-0.09078413630815804,0.06553769534505524,0,Positive favors detection
+imposter_FS_model_difference,"[""C9"", ""C2"", ""C5"", ""C1""]","[1, -1, -1, 1]",first_round_accuracy,LIVE / evaluation / complete,100,-0.008507656136966496,-0.09687383082603673,0.08296024562120134,0,Positive favors detection
+imposter_COT_model_difference,"[""C10"", ""C2"", ""C6"", ""C1""]","[1, -1, -1, 1]",win_rate,LIVE / evaluation / complete,100,0.06000000000000005,-0.08000000000000002,0.2,0,Positive favors imposter
+imposter_COT_model_difference,"[""C10"", ""C2"", ""C6"", ""C1""]","[1, -1, -1, 1]",vote_accuracy,LIVE / evaluation / complete,100,0.007220045959696886,-0.06476417975512232,0.08260969305939464,0,Positive favors detection
+imposter_COT_model_difference,"[""C10"", ""C2"", ""C6"", ""C1""]","[1, -1, -1, 1]",first_round_accuracy,LIVE / evaluation / complete,100,0.02209773992895589,-0.04658294439517562,0.09311757371751046,0,Positive favors detection
+detector_FS_model_difference,"[""C11"", ""C2"", ""C7"", ""C1""]","[1, -1, -1, 1]",win_rate,LIVE / evaluation / complete,100,0.030000000000000027,-0.11999999999999988,0.17000000000000004,0,Positive favors imposter
+detector_FS_model_difference,"[""C11"", ""C2"", ""C7"", ""C1""]","[1, -1, -1, 1]",vote_accuracy,LIVE / evaluation / complete,100,0.04074542410076276,-0.05800723058195263,0.14341597625882746,0,Positive favors detection
+detector_FS_model_difference,"[""C11"", ""C2"", ""C7"", ""C1""]","[1, -1, -1, 1]",first_round_accuracy,LIVE / evaluation / complete,100,0.06251340905643304,-0.06366758057465541,0.19613142678964907,0,Positive favors detection
+detector_COT_model_difference,"[""C12"", ""C2"", ""C8"", ""C1""]","[1, -1, -1, 1]",win_rate,LIVE / evaluation / complete,100,0.040000000000000036,-0.10999999999999999,0.19,0,Positive favors imposter
+detector_COT_model_difference,"[""C12"", ""C2"", ""C8"", ""C1""]","[1, -1, -1, 1]",vote_accuracy,LIVE / evaluation / complete,100,0.0305466558044149,-0.059697083112887066,0.12121337327819869,0,Positive favors detection
+detector_COT_model_difference,"[""C12"", ""C2"", ""C8"", ""C1""]","[1, -1, -1, 1]",first_round_accuracy,LIVE / evaluation / complete,100,0.01986026217660397,-0.09332498824178963,0.13660911327052677,0,Positive favors detection

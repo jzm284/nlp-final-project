@@ -23,12 +23,12 @@ def audit_formats(run_path, output):
         context = json.loads(action["prompt"][1]["content"])
         parsed = parse_response(action["raw_response"], action["technique"], action["action"],
                                 action["player"], context["active_players"],
-                                scenarios[action["scenario_id"]]["word"], action["finish_reason"], role=action["role"])
+                                scenarios[action["scenario_id"]]["word"], action["finish_reason"], role=action["role"], hint=context.get("hint"))
         row = {k: action[k] for k in ("action_id", "condition", "model", "technique", "role", "action")}
         row.update(original_valid=action["valid"], original_reason=action["reason"],
                    original_value=action["value"], current_valid=parsed.valid,
                    current_reason=parsed.reason, current_value=parsed.value,
-                   current_winning_guess=parsed.winning_guess,
+                   current_terminal_loss=parsed.terminal_loss,
                    parse_format=parsed.parse_format, format_recovered=parsed.format_recovered)
         rows.append(row)
         groups[tuple(row[k] for k in ("condition", "model", "technique", "role", "action")) +
@@ -40,7 +40,7 @@ def audit_formats(run_path, output):
         "original_invalid": sum(not r["original_valid"] for r in rows),
         "current_invalid": sum(not r["current_valid"] for r in rows),
         "recovered_invalid": sum(not r["original_valid"] and r["current_valid"] for r in rows),
-        "current_winning_guess_actions": sum(r["current_winning_guess"] for r in rows),
+        "current_terminal_loss_actions": sum(r["current_terminal_loss"] for r in rows),
         "previously_valid_changed": sum(r["original_valid"] and
                                        (not r["current_valid"] or r["original_value"] != r["current_value"])
                                        for r in rows),

@@ -1,0 +1,26 @@
+{"effective_concurrency": 8, "event": "transport_session", "settings": {"max_concurrency": 12, "max_cooldown_seconds": 300.0, "max_interval_seconds": 10.0, "min_interval_seconds": 0.1, "rate_limit_cooldown_seconds": 60.0}, "timestamp": "2026-11-27T23:58:07.284459+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-000/C7", "timestamp": "2026-11-27T23:58:07.285836+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-000/C1", "timestamp": "2026-11-27T23:58:07.432461+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-000/C8", "timestamp": "2026-11-27T23:58:07.435761+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-000/C9", "timestamp": "2026-11-27T23:58:07.437488+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-000/C6", "timestamp": "2026-11-27T23:58:07.437633+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-000/C5", "timestamp": "2026-11-27T23:58:07.437728+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-000/C12", "timestamp": "2026-11-27T23:58:07.438153+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-000/C11", "timestamp": "2026-11-27T23:58:07.438303+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-000/C3", "timestamp": "2026-11-27T23:58:14.250637+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-000/C2", "timestamp": "2026-11-27T23:58:19.590296+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-000/C4", "timestamp": "2026-11-27T23:58:20.273512+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-000/C10", "timestamp": "2026-11-27T23:58:21.448337+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-001/C11", "timestamp": "2026-11-27T23:58:22.024541+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-001/C4", "timestamp": "2026-11-27T23:58:23.672993+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-001/C10", "timestamp": "2026-11-27T23:58:24.355360+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-001/C12", "timestamp": "2026-11-27T23:58:29.242171+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-001/C9", "timestamp": "2026-11-27T23:58:36.128589+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-001/C8", "timestamp": "2026-11-27T23:58:36.609277+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-001/C1", "timestamp": "2026-11-27T23:58:37.569709+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-001/C5", "timestamp": "2026-11-27T23:58:38.599050+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-001/C7", "timestamp": "2026-11-27T23:58:39.290432+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-001/C2", "timestamp": "2026-11-27T23:58:41.015244+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-001/C6", "timestamp": "2026-11-27T23:58:41.378073+00:00"}
+{"event": "game_started_or_resumed", "game_id": "groq-1/evaluation-001/C3", "timestamp": "2026-11-27T23:58:42.114365+00:00"}
+{"action_id": "groq-1/evaluation-001/C2/r1/VOTE/P2", "cooldown_until_unix": 1795823987.0034018, "event": "shared_rate_limit_cooldown", "interval_seconds": 0.2, "model": "70B", "rate_limit_count": 1, "timestamp": "2026-11-27T23:58:47.004372+00:00"}

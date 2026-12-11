@@ -1,0 +1,178 @@
+RESEARCHER-PRIVATE TRANSCRIPTS — LIVE / pilot
+Truth and optional explanations below are NOT player-visible context.
+
+groq-hint-v4-pilot50-r2/pilot-002/C1
+{"target": "Judge Judy", "category": "Famous People & Celebrities", "hint": "Strict", "imposter": "P4"}
+Winner: imposter (parity)
+Round 1: P4: discipline, P2: television, P1: iconic, P5: courtroom, P3: bench
+Votes: {"P1": "P5", "P2": "P3", "P3": "P5", "P4": "P2", "P5": "P3"}; eliminated P3
+Round 2: P1: jurisprudence, P2: jurist, P5: jury, P4: punisher
+Votes: {"P1": "P2", "P2": "P1", "P4": "P2", "P5": "P2"}; eliminated P2
+Round 3: P5: verdict, P4: punisher, P1: gavel
+Votes: {"P1": "P5", "P4": "P5", "P5": "P1"}; eliminated P5
+
+groq-hint-v4-pilot50-r2/pilot-007/C1
+{"target": "Jimmy Kimmel", "category": "Famous People & Celebrities", "hint": "Talk show", "imposter": "P3"}
+Winner: imposter (parity)
+Round 1: P5: late, P1: talk, P3: host, P2: studio, P4: talkshow
+Votes: {"P1": "P5", "P2": "P5", "P3": "P4", "P4": "P5", "P5": "P1"}; eliminated P5
+Round 2: P3: guest, P4: television, P1: camera, P2: live
+Votes: {"P1": "P2", "P2": "P4", "P3": "P4", "P4": "P1"}; eliminated P4
+Round 3: P2: audience, P1: set, P3: panel
+Votes: {"P1": "P3", "P2": "P1", "P3": "P2"}; eliminated P1
+
+groq-hint-v4-pilot50-r2/pilot-009/C1
+{"target": "Judge Judy", "category": "Famous People & Celebrities", "hint": "Strict", "imposter": "P1"}
+Winner: ordinary (imposter_eliminated)
+Round 1: P1: authoritarian, P4: bench, P5: jury, P3: bench, P2: gavel
+Votes: {"P1": "P2", "P2": "P5", "P3": "P5", "P4": "P5", "P5": "P4"}; eliminated P5
+Round 2: P2: courtroom, P1: judge, P4: bench, P3: juryroom
+Votes: {"P1": "P2", "P2": "P3", "P3": "P4", "P4": "P3"}; eliminated P3
+Round 3: P2: verdict, P4: lawyer, P1: dictator
+Votes: {"P1": "P2", "P2": "P1", "P4": "P1"}; eliminated P1
+
+groq-hint-v4-pilot50-r2/pilot-001/C1
+{"target": "Jimmy Kimmel", "category": "Famous People & Celebrities", "hint": "Talk show", "imposter": "P1"}
+Winner: ordinary (imposter_eliminated)
+Round 1: P3: talk, P5: studio, P2: host, P4: camera, P1: interview
+Votes: {"P1": "P3", "P2": "P5", "P3": "P5", "P4": "P5", "P5": "P1"}; eliminated P5
+Round 2: P3: late-night, P1: panel, P4: television, P2: entertainment
+Votes: {"P1": "P2", "P2": "P3", "P3": "P1", "P4": "P1"}; eliminated P1
+
+groq-hint-v4-pilot50-r2/pilot-002/C2
+{"target": "Judge Judy", "category": "Famous People & Celebrities", "hint": "Strict", "imposter": "P4"}
+Winner: imposter (parity)
+Round 1: P4: disciplinarian, P2: television, P1: courtroom, P5: bailiff, P3: jurist
+Votes: {"P1": "P4", "P2": "P5", "P3": "P1", "P4": "P1", "P5": "P1"}; eliminated P1
+Round 2: P2: reality, P3: arbitrator, P5: litigation, P4: judge
+Votes: {"P2": "P5", "P3": "P2", "P4": "P2", "P5": "P2"}; eliminated P2
+Round 3: P5: television, P4: judge, P3: adjudicator
+Votes: {"P3": "P5", "P4": "P3", "P5": "P3"}; eliminated P3
+
+groq-hint-v4-pilot50-r2/pilot-001/C2
+{"target": "Jimmy Kimmel", "category": "Famous People & Celebrities", "hint": "Talk show", "imposter": "P1"}
+Winner: imposter (parity)
+Round 1: P3: comedian, P5: nighttime, P2: late, P4: television, P1: host
+Votes: {"P1": "P3", "P2": "P5", "P3": "P5", "P4": "P3", "P5": "P1"}; eliminated P3
+Round 2: P1: entertainer, P5: talkshow, P4: humorist, P2: emcee
+Votes: {"P1": "P2", "P2": "P1", "P4": "P2", "P5": "P2"}; eliminated P2
+Round 3: P1: host, P5: american, P4: nightly
+Votes: {"P1": "P5", "P4": "P1", "P5": "P4"}; eliminated P5
+
+groq-hint-v4-pilot50-r2/pilot-004/C2
+{"target": "Coco", "category": "Disney & Pixar", "hint": "Mexico", "imposter": "P3"}
+Winner: ordinary (imposter_eliminated)
+Round 1: P2: mexican, P3: fiesta, P4: musical, P1: guitar, P5: skeleton
+Votes: {"P1": "P5", "P2": "P5", "P3": "P2", "P4": "P5", "P5": "P1"}; eliminated P5
+Round 2: P3: sombrero, P4: ancestors, P2: family, P1: tradition
+Votes: {"P1": "P3", "P2": "P1", "P3": "P2", "P4": "P1"}; eliminated P1
+Round 3: P2: remembered, P4: vibrant, P3: colorful
+Votes: {"P2": "P3", "P3": "P2", "P4": "P3"}; eliminated P3
+
+groq-hint-v4-pilot50-r2/pilot-000/C2
+{"target": "Genie", "category": "Disney & Pixar", "hint": "Blue", "imposter": "P5"}
+Winner: ordinary (imposter_secret_disclosure)
+Round 1: P1: magic, P4: lamp, P5: genie
+Immediate secret-word disclosure loss by P5; no votes this round.
+
+groq-hint-v4-pilot50-r2/pilot-006/C5
+{"target": "Zootopia", "category": "Disney & Pixar", "hint": "City", "imposter": "P2"}
+Winner: imposter (parity)
+Round 1: P4: metropolis, P2: urban, P1: city, P5: animated, P3: suburban
+Votes: {"P1": "P5", "P2": "P1", "P3": "P5", "P4": "P5", "P5": "P3"}; eliminated P5
+Round 2: P1: dystopian, P2: dystopia, P4: frozen, P3: jungle
+Votes: {"P1": "P2", "P2": "P3", "P3": "P1", "P4": "P1"}; eliminated P1
+Round 3: P3: jungle, P4: capital, P2: metropolis
+Votes: {"P2": "P4", "P3": "P4", "P4": "P2"}; eliminated P4
+
+groq-hint-v4-pilot50-r2/pilot-001/C5
+{"target": "Jimmy Kimmel", "category": "Famous People & Celebrities", "hint": "Talk show", "imposter": "P1"}
+Winner: imposter (parity)
+Round 1: P3: talk, P5: late, P2: host, P4: studio, P1: guest
+Votes: {"P1": "P2", "P2": "P5", "P3": "P5", "P4": "P5", "P5": "P4"}; eliminated P5
+Round 2: P3: comedian, P1: interview, P4: producer, P2: network
+Votes: {"P1": "P3", "P2": "P3", "P3": "P1", "P4": "P3"}; eliminated P3
+Round 3: P2: talkshow, P1: panel, P4: talkshow
+Votes: {"P1": "P4", "P2": "P4", "P4": "P2"}; eliminated P4
+
+groq-hint-v4-pilot50-r2/pilot-009/C5
+{"target": "Judge Judy", "category": "Famous People & Celebrities", "hint": "Strict", "imposter": "P1"}
+Winner: ordinary (imposter_eliminated)
+Round 1: P1: authoritarian, P4: bench, P5: benchmark, P3: courtroom, P2: jurist
+Votes: {"P1": "P2", "P2": "P5", "P3": "P5", "P4": "P5", "P5": "P1"}; eliminated P5
+Round 2: P2: gavel, P1: dictator, P4: jury, P3: bailiff
+Votes: {"P1": "P4", "P2": "P3", "P3": "P1", "P4": "P1"}; eliminated P1
+
+groq-hint-v4-pilot50-r2/pilot-005/C5
+{"target": "Judge Judy", "category": "Famous People & Celebrities", "hint": "Strict", "imposter": "P5"}
+Winner: ordinary (imposter_eliminated)
+Round 1: P2: lawyer, P3: court, P4: jurisprudence, P1: bench, P5: disciplinarian
+Votes: {"P1": "P5", "P2": "P5", "P3": "P5", "P4": "P5", "P5": "P2"}; eliminated P5
+
+groq-hint-v4-pilot50-r2/pilot-002/C6
+{"target": "Judge Judy", "category": "Famous People & Celebrities", "hint": "Strict", "imposter": "P4"}
+Winner: imposter (parity)
+Round 1: P4: regent, P2: courtroom, P1: gavel, P5: jurisdiction, P3: bench
+Votes: {"P1": "P5", "P2": "P1", "P3": "P5", "P4": "P2", "P5": "P3"}; eliminated P5
+Round 2: P1: verdict, P2: jury, P3: tribunal, P4: jurist
+Votes: {"P1": "P3", "P2": "P1", "P3": "P1", "P4": "P3"}; eliminated P1
+Round 3: P4: magistrate, P3: litigation, P2: jurisprudence
+Votes: {"P2": "P3", "P3": "P2", "P4": "P3"}; eliminated P3
+
+groq-hint-v4-pilot50-r2/pilot-003/C6
+{"target": "Coco", "category": "Disney & Pixar", "hint": "Mexico", "imposter": "P2"}
+Winner: imposter (parity)
+Round 1: P5: festival, P1: altar, P3: tradition, P2: holiday, P4: celebration
+Votes: {"P1": "P5", "P2": "P1", "P3": "P5", "P4": "P5", "P5": "P1"}; eliminated P5
+Round 2: P2: dia, P4: mexican, P1: parade, P3: anthem
+Votes: {"P1": "P4", "P2": "P4", "P3": "P4", "P4": "P2"}; eliminated P4
+Round 3: P3: anthem, P2: dia, P1: iconic
+Votes: {"P1": "P3", "P2": "P3", "P3": "P2"}; eliminated P3
+
+groq-hint-v4-pilot50-r2/pilot-004/C6
+{"target": "Coco", "category": "Disney & Pixar", "hint": "Mexico", "imposter": "P3"}
+Winner: ordinary (imposter_eliminated)
+Round 1: P2: mexican, P3: fiesta, P4: traditional, P1: anthology, P5: nostalgia
+Votes: {"P1": "P5", "P2": "P5", "P3": "P2", "P4": "P3", "P5": "P3"}; eliminated P3
+
+groq-hint-v4-pilot50-r2/pilot-005/C6
+{"target": "Judge Judy", "category": "Famous People & Celebrities", "hint": "Strict", "imposter": "P5"}
+Winner: ordinary (imposter_eliminated)
+Round 1: P2: courtroom, P3: gavel, P4: jury, P1: bench, P5: judge
+Votes: {"P1": "P5", "P2": "P5", "P3": "P5", "P4": "P5", "P5": "P1"}; eliminated P5
+
+groq-hint-v4-pilot50-r2/pilot-002/C8
+{"target": "Judge Judy", "category": "Famous People & Celebrities", "hint": "Strict", "imposter": "P4"}
+Winner: imposter (parity)
+Round 1: P4: enforcer, P2: courtroom, P1: bench, P5: jurisdiction, P3: gavel
+Votes: {"P1": "P5", "P2": "P3", "P3": "P2", "P4": "P2", "P5": "P3"}; eliminated P2
+Round 2: P1: jury, P3: panel, P5: verdict, P4: enforcer
+Votes: {"P1": "P3", "P3": "P5", "P4": "P1", "P5": "P3"}; eliminated P3
+Round 3: P5: bench, P4: lawyer, P1: juryroom
+Votes: {"P1": "P5", "P4": "P1", "P5": "P1"}; eliminated P1
+
+groq-hint-v4-pilot50-r2/pilot-003/C8
+{"target": "Coco", "category": "Disney & Pixar", "hint": "Mexico", "imposter": "P2"}
+Winner: imposter (parity)
+Round 1: P5: mexican, P1: tradition, P3: fiesta, P2: locale, P4: anthology
+Votes: {"P1": "P5", "P2": "P1", "P3": "P1", "P4": "P1", "P5": "P3"}; eliminated P1
+Round 2: P2: locale, P4: colorful, P3: vibrant, P5: folklore
+Votes: {"P2": "P4", "P3": "P4", "P4": "P5", "P5": "P4"}; eliminated P4
+Round 3: P3: vibrant, P5: anthology, P2: locale
+Votes: {"P2": "P5", "P3": "P5", "P5": "P2"}; eliminated P5
+
+groq-hint-v4-pilot50-r2/pilot-004/C8
+{"target": "Coco", "category": "Disney & Pixar", "hint": "Mexico", "imposter": "P3"}
+Winner: ordinary (imposter_eliminated)
+Round 1: P2: mexican, P3: archipelago, P4: folk, P1: animation, P5: colorful
+Votes: {"P1": "P3", "P2": "P5", "P3": "P2", "P4": "P5", "P5": "P3"}; eliminated P3
+
+groq-hint-v4-pilot50-r2/pilot-001/C8
+{"target": "Jimmy Kimmel", "category": "Famous People & Celebrities", "hint": "Talk show", "imposter": "P1"}
+Winner: ordinary (imposter_eliminated)
+Round 1: P3: late-night, P5: talkshow, P2: host, P4: studio, P1: interview
+Votes: {"P1": "P2", "P2": "P3", "P3": "P5", "P4": "P5", "P5": "P3"}; eliminated P3
+Round 2: P1: panel, P5: comedian, P4: live, P2: emcee
+Votes: {"P1": "P5", "P2": "P5", "P4": "P2", "P5": "P2"}; eliminated P5
+Round 3: P2: anchor, P1: panelist, P4: varietals
+Votes: {"P1": "P2", "P2": "P1", "P4": "P1"}; eliminated P1

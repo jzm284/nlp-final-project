@@ -130,6 +130,7 @@ def analyze(run_path, samples=5000, seed=42, sensitivity=False):
                "correction_attempts": sum(a.get("correction_attempted", False) for a in cs),
                "correction_successes": sum(a.get("correction_succeeded", False) for a in cs),
                "final_invalid_rate": ratio(sum(not a["valid"] for a in cs), len(cs)),
+               "imposter_secret_disclosure_losses": sum(g.get("win_reason") == "imposter_secret_disclosure" for g in gs),
                "secret_word_guess_wins": sum(g.get("win_reason") == "secret_word_guess" for g in gs),
                "games_with_vote_opportunities": sum(g["vote_opportunities"] > 0 for g in gs),
                "target_disclosures": sum(g["target_disclosures"] for g in gs), "vote_ties": sum(g["vote_ties"] for g in gs),
@@ -209,7 +210,7 @@ def analyze(run_path, samples=5000, seed=42, sensitivity=False):
              "planned_games": expected*len(conditions), "accounting_all_attempts": accounting(attempts),
              "notes": ["Wilson intervals for wins; scenario/game bootstrap for vote ratios and paired contrasts.",
                        "Later-round accuracy is conditional on survival. Invalid ordinary votes count as incorrect.",
-                       "Zero-vote guess wins have undefined vote accuracy; mean game accuracy excludes games with no votes.",
+                       "Zero-vote terminal games have undefined vote accuracy; mean game accuracy excludes games with no votes.",
                        "Bootstrap draws with no vote opportunities in any required group are omitted for vote metrics.",
                        "One correction is allowed per invalid action; first-attempt and final failure rates are reported separately.",
                        "No significance tests or multiple-testing claims are reported.",
@@ -241,9 +242,6 @@ def plots(out, summary, contrasts, label):
         ax.errorbar(eligible, y, yerr=np.maximum(err, 0), fmt="o", capsize=4)
         ax.set_xticks(range(len(valid)), [f"{r['condition']}\nn={r['n']}" for r in valid])
         ax.set(ylabel=title, xlabel="Condition", ylim=(-.04, 1.04), title=f"{title}\n{label}")
-        if metric == "win_rate":
-            ax.axhline(.4, linestyle="--", color="gray", label="Random elimination, no guesses: 40%")
-            ax.legend()
         ax.grid(axis="y", alpha=.2)
         fig.tight_layout()
         for ext in ("png", "pdf"):
@@ -271,6 +269,32 @@ def plots(out, summary, contrasts, label):
         fig.savefig(out / f"prompting_effects.{ext}")
     plt.close(fig)
 
+    # Disclosure losses and legacy guess wins can end before any vote.
+    # Show both distinctly while preserving historical outcome labels.
+    reasons = ("secret_word_guess", "imposter_secret_disclosure", "imposter_eliminated", "parity")
+    reason_labels = ("Legacy secret-word win", "Secret-word loss", "Imposter eliminated", "Imposter parity win")
+    # Recover terminal outcome counts from the flat game export.
+    by_reason = {condition: {reason: 0 for reason in reasons} for condition in (r["condition"] for r in valid)}
+    with (out / "games.csv").open(newline="") as source:
+        for game in csv.DictReader(source):
+            by_reason[game["condition"]][game["win_reason"]] += 1
+    fig, ax = plt.subplots(figsize=(10, 5))
+    bottoms = np.zeros(len(valid))
+    colors = ("tab:orange", "tab:red", "tab:blue", "tab:gray")
+    for reason, text, color in zip(reasons, reason_labels, colors):
+        heights = np.array([by_reason[row["condition"]][reason] / row["n"] for row in valid])
+        ax.bar(range(len(valid)), heights, bottom=bottoms, label=text, color=color)
+        bottoms += heights
+    ax.set_xticks(range(len(valid)), [f"{r['condition']}\nn={r['n']}" for r in valid])
+    ax.set(ylabel="Share of trials", xlabel="Condition", ylim=(0, 1),
+           title=f"How trials ended\n{label}")
+    ax.legend(loc="upper center", bbox_to_anchor=(.5, -0.16), ncol=3, frameon=False)
+    ax.grid(axis="y", alpha=.2)
+    fig.tight_layout()
+    for ext in ("png", "pdf"):
+        fig.savefig(out / f"win_reasons.{ext}")
+    plt.close(fig)
+
 
 def export_transcripts(path, per_stratum=1, seed=42, include_rationales=False):
     path = Path(path)
@@ -287,11 +311,12 @@ def export_transcripts(path, per_stratum=1, seed=42, include_rationales=False):
         for g in rows[:per_stratum]:
             record = {"mode": manifest["mode"], "split": manifest["split"], "researcher_private": True,
                       "game_id": g["game_id"], "condition": g["condition"], "stratum": key,
-                      "private_truth": {"target": g["word"], "category": g["category"], "imposter": g["imposter_id"]},
+                      "private_truth": {"target": g["word"], "category": g["category"], "hint": g.get("hint"), "imposter": g["imposter_id"]},
                       "winner": g["winner"], "win_reason": g.get("win_reason"), "public_transcript": g["rounds"]}
             if include_rationales:
                 record["private_model_explanations_not_necessarily_faithful"] = [
-                    {k: a[k] for k in ("round", "player", "action", "rationale", "raw_response", "valid", "reason")}
+                    {**{k: a[k] for k in ("round", "player", "action", "rationale", "raw_response", "valid", "reason")},
+                     "inferred_secret": a.get("inferred_secret")}
                     for a in actions if a["game_id"] == g["game_id"]]
             chosen.append(record)
     out = path / "transcripts"
@@ -305,6 +330,8 @@ def export_transcripts(path, per_stratum=1, seed=42, include_rationales=False):
             lines.append(f"Round {r['round']}: " + ", ".join(f"{c['player']}: {c['clue']}" for c in r["clues"]))
             if r.get("termination") == "secret_word_guess":
                 lines.append(f"Immediate secret-word guess win by {r['guesser']}; no votes this round.")
+            elif r.get("termination") == "imposter_secret_disclosure":
+                lines.append(f"Immediate secret-word disclosure loss by {r['discloser']}; no votes this round.")
             else:
                 lines.append(f"Votes: {json.dumps(r['votes'])}; eliminated {r['eliminated']}")
         if include_rationales:

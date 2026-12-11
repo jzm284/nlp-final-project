@@ -153,7 +153,8 @@ def dispatch(args):
     if args.command == "smoke" and (split != "pilot" or games != 1 or conditions != ["C3"]):
         raise ValueError("Smoke is fixed to one pilot scenario in C3; use run for other settings")
     words, demos = load_banks(cfg["words"], cfg["demonstrations"])
-    schedule = make_schedule(words, split, games, cfg["seed"])
+    schedule = make_schedule(words, split, games, cfg["seed"], **(
+        {"pilot_categories": cfg["pilot_categories"]} if "pilot_categories" in cfg else {}))
     if args.command == "plan":
         from collections import Counter
         return {"mode": "PLAN (no inference)", "split": split, "scenarios": len(schedule),

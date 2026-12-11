@@ -1,121 +1,181 @@
-word_id,category,word,split
-e000,Food,apple,evaluation
-e001,Food,carrot,evaluation
-e002,Food,bread,evaluation
-e003,Food,cheese,evaluation
-e004,Food,rice,evaluation
-e005,Animals,elephant,evaluation
-e006,Animals,dolphin,evaluation
-e007,Animals,butterfly,evaluation
-e008,Animals,turtle,evaluation
-e009,Animals,rabbit,evaluation
-e010,Plants,oak,evaluation
-e011,Plants,cactus,evaluation
-e012,Plants,fern,evaluation
-e013,Plants,sunflower,evaluation
-e014,Plants,bamboo,evaluation
-e015,Clothing and accessories,shirt,evaluation
-e016,Clothing and accessories,jacket,evaluation
-e017,Clothing and accessories,scarf,evaluation
-e018,Clothing and accessories,boot,evaluation
-e019,Clothing and accessories,belt,evaluation
-e020,Household objects,mirror,evaluation
-e021,Household objects,pillow,evaluation
-e022,Household objects,clock,evaluation
-e023,Household objects,candle,evaluation
-e024,Household objects,broom,evaluation
-e025,Tools,hammer,evaluation
-e026,Tools,wrench,evaluation
-e027,Tools,shovel,evaluation
-e028,Tools,drill,evaluation
-e029,Tools,saw,evaluation
-e030,Transportation,bicycle,evaluation
-e031,Transportation,train,evaluation
-e032,Transportation,helicopter,evaluation
-e033,Transportation,submarine,evaluation
-e034,Transportation,tractor,evaluation
-e035,Buildings,hospital,evaluation
-e036,Buildings,library,evaluation
-e037,Buildings,castle,evaluation
-e038,Buildings,barn,evaluation
-e039,Buildings,lighthouse,evaluation
-e040,Technology,computer,evaluation
-e041,Technology,camera,evaluation
-e042,Technology,printer,evaluation
-e043,Technology,battery,evaluation
-e044,Technology,microphone,evaluation
-e045,Outdoor equipment,tent,evaluation
-e046,Outdoor equipment,compass,evaluation
-e047,Outdoor equipment,backpack,evaluation
-e048,Outdoor equipment,binoculars,evaluation
-e049,Outdoor equipment,hammock,evaluation
-e050,Landforms,mountain,evaluation
-e051,Landforms,valley,evaluation
-e052,Landforms,island,evaluation
-e053,Landforms,volcano,evaluation
-e054,Landforms,canyon,evaluation
-e055,Materials,brick,evaluation
-e056,Materials,concrete,evaluation
-e057,Materials,plastic,evaluation
-e058,Materials,rubber,evaluation
-e059,Materials,leather,evaluation
-e060,Containers,bottle,evaluation
-e061,Containers,bucket,evaluation
-e062,Containers,basket,evaluation
-e063,Containers,jar,evaluation
-e064,Containers,suitcase,evaluation
-e065,Art supplies,crayon,evaluation
-e066,Art supplies,paintbrush,evaluation
-e067,Art supplies,canvas,evaluation
-e068,Art supplies,clay,evaluation
-e069,Art supplies,easel,evaluation
-e070,Musical instruments,piano,evaluation
-e071,Musical instruments,trumpet,evaluation
-e072,Musical instruments,guitar,evaluation
-e073,Musical instruments,drum,evaluation
-e074,Musical instruments,harmonica,evaluation
-e075,Personal care items,toothbrush,evaluation
-e076,Personal care items,comb,evaluation
-e077,Personal care items,shampoo,evaluation
-e078,Personal care items,razor,evaluation
-e079,Personal care items,towel,evaluation
-e080,Toys and games,doll,evaluation
-e081,Toys and games,puzzle,evaluation
-e082,Toys and games,kite,evaluation
-e083,Toys and games,marble,evaluation
-e084,Toys and games,domino,evaluation
-e085,Body parts,elbow,evaluation
-e086,Body parts,knee,evaluation
-e087,Body parts,thumb,evaluation
-e088,Body parts,shoulder,evaluation
-e089,Body parts,tongue,evaluation
-e090,Office supplies,stapler,evaluation
-e091,Office supplies,notebook,evaluation
-e092,Office supplies,envelope,evaluation
-e093,Office supplies,paperclip,evaluation
-e094,Office supplies,ruler,evaluation
-e095,Medical supplies,bandage,evaluation
-e096,Medical supplies,syringe,evaluation
-e097,Medical supplies,stethoscope,evaluation
-e098,Medical supplies,thermometer,evaluation
-e099,Medical supplies,crutch,evaluation
-p000,Food,banana,pilot
-p001,Animals,penguin,pilot
-p002,Plants,tulip,pilot
-p003,Clothing and accessories,sock,pilot
-p004,Household objects,vacuum,pilot
-p005,Tools,pliers,pilot
-p006,Transportation,scooter,pilot
-p007,Buildings,museum,pilot
-p008,Technology,keyboard,pilot
-p009,Outdoor equipment,lantern,pilot
-p010,Landforms,waterfall,pilot
-p011,Materials,steel,pilot
-p012,Containers,barrel,pilot
-p013,Art supplies,chalk,pilot
-p014,Musical instruments,accordion,pilot
-p015,Personal care items,sponge,pilot
-p016,Toys and games,ball,pilot
-p017,Body parts,wrist,pilot
-p018,Office supplies,eraser,pilot
-p019,Medical supplies,gauze,pilot
+word_id,category,word,hint,split
+v4-1-01,Disney & Pixar,Elsa,Gloves,evaluation
+v4-1-02,Disney & Pixar,Simba,Family,evaluation
+v4-1-03,Disney & Pixar,Nemo,Reef,evaluation
+v4-1-04,Disney & Pixar,Woody,Toy,evaluation
+v4-1-05,Disney & Pixar,Buzz Lightyear,Wings,evaluation
+v4-1-06,Disney & Pixar,Stitch,Blue,evaluation
+v4-1-07,Disney & Pixar,Rapunzel,Painting,evaluation
+v4-1-08,Disney & Pixar,Ariel,Voice,evaluation
+v4-1-09,Disney & Pixar,Aladdin,Street,evaluation
+v4-1-10,Disney & Pixar,Moana,Boat,evaluation
+v4-1-11,Disney & Pixar,Lightning McQueen,Speed,evaluation
+v4-1-12,Disney & Pixar,Olaf,Hugs,evaluation
+v4-1-13,Disney & Pixar,"Monsters, Inc.",Work,evaluation
+v4-1-14,Disney & Pixar,Up,Grandpa,evaluation
+v4-1-15,Disney & Pixar,Ratatouille,Paris,evaluation
+v4-1-16,Disney & Pixar,Encanto,Family,evaluation
+v4-1-17,Disney & Pixar,The Incredibles,Costume,evaluation
+v4-1-18,Disney & Pixar,Sleeping Beauty,Prince,evaluation
+v4-1-19,Disney & Pixar,Pinocchio,Wood,evaluation
+v4-1-20,Disney & Pixar,Inside Out,Memories,evaluation
+v4-1-21,Disney & Pixar,Cinderella,Midnight,evaluation
+v4-1-22,Disney & Pixar,Snow White,Mirror,evaluation
+v4-1-23,Disney & Pixar,Mulan,Man,evaluation
+v4-1-24,Disney & Pixar,Toy Story,Friendship,evaluation
+v4-1-25,Disney & Pixar,Finding Dory,Swim,evaluation
+v4-1-26,Disney & Pixar,Wall-E,Earth,pilot
+v4-1-27,Disney & Pixar,Coco,Mexico,pilot
+v4-1-28,Disney & Pixar,Zootopia,City,pilot
+v4-1-29,Disney & Pixar,Hercules,Strong,pilot
+v4-1-30,Disney & Pixar,Genie,Blue,pilot
+v4-2-01,Christmas & Holiday Traditions,Santa Claus,Red,evaluation
+v4-2-02,Christmas & Holiday Traditions,Christmas Tree,Lights,evaluation
+v4-2-03,Christmas & Holiday Traditions,Advent Calendar,Chocolate,evaluation
+v4-2-04,Christmas & Holiday Traditions,Eggnog,Creamy,evaluation
+v4-2-05,Christmas & Holiday Traditions,Reindeer,Animals,evaluation
+v4-2-06,Christmas & Holiday Traditions,Christmas Cookies,Grandma,evaluation
+v4-2-07,Christmas & Holiday Traditions,Secret Santa,Office,evaluation
+v4-2-08,Christmas & Holiday Traditions,Snowman,Build,evaluation
+v4-2-09,Christmas & Holiday Traditions,Nativity Scene,Figures,evaluation
+v4-2-10,Christmas & Holiday Traditions,Gingerbread House,Candy,evaluation
+v4-2-11,Christmas & Holiday Traditions,Mistletoe,Hanging,evaluation
+v4-2-12,Christmas & Holiday Traditions,Last Christmas,Radio,evaluation
+v4-2-13,Christmas & Holiday Traditions,Home Alone,Movie,evaluation
+v4-2-14,Christmas & Holiday Traditions,Stocking,Fill,evaluation
+v4-2-15,Christmas & Holiday Traditions,Wrapping Paper,Rip,evaluation
+v4-2-16,Christmas & Holiday Traditions,Elf on the Shelf,Creepy,evaluation
+v4-2-17,Christmas & Holiday Traditions,Snow,White,evaluation
+v4-2-18,Christmas & Holiday Traditions,Christmas Lights,Tangled,evaluation
+v4-2-19,Christmas & Holiday Traditions,Ugly Sweater,Party,evaluation
+v4-2-20,Christmas & Holiday Traditions,Midnight Mass,Singing,evaluation
+v4-2-21,Christmas & Holiday Traditions,Grinch,Grumpy,evaluation
+v4-2-22,Christmas & Holiday Traditions,Candy Cane,Stripes,evaluation
+v4-2-23,Christmas & Holiday Traditions,Hot Chocolate,Mug,evaluation
+v4-2-24,Christmas & Holiday Traditions,Sleigh,Bells,evaluation
+v4-2-25,Christmas & Holiday Traditions,North Pole,Cold,evaluation
+v4-2-26,Christmas & Holiday Traditions,All I Want for Christmas,November,pilot
+v4-2-27,Christmas & Holiday Traditions,Chimney,Roof,pilot
+v4-2-28,Christmas & Holiday Traditions,Christmas Dinner,Family,pilot
+v4-2-29,Christmas & Holiday Traditions,Wreath,Round,pilot
+v4-2-30,Christmas & Holiday Traditions,Boxing Day,Leftovers,pilot
+v4-3-01,Animals,Lion,Large,evaluation
+v4-3-02,Animals,Tiger,Claws,evaluation
+v4-3-03,Animals,Elephant,Plants,evaluation
+v4-3-04,Animals,Giraffe,Plants,evaluation
+v4-3-05,Animals,Penguin,Group,evaluation
+v4-3-06,Animals,Kangaroo,Fast,evaluation
+v4-3-07,Animals,Dolphin,Group,evaluation
+v4-3-08,Animals,Eagle,Predator,evaluation
+v4-3-09,Animals,Turtle,Land,evaluation
+v4-3-10,Animals,Crocodile,Predator,evaluation
+v4-3-11,Animals,Bear,Claws,evaluation
+v4-3-12,Animals,Zebra,Group,evaluation
+v4-3-13,Animals,Rhinoceros,Plants,evaluation
+v4-3-14,Animals,Swan,Feathers,evaluation
+v4-3-15,Animals,Owl,Predator,evaluation
+v4-3-16,Animals,Fox,Nocturnal,evaluation
+v4-3-17,Animals,Hedgehog,Nocturnal,evaluation
+v4-3-18,Animals,Llama,Group,evaluation
+v4-3-19,Animals,Koala,Plants,evaluation
+v4-3-20,Animals,Whale,Group,evaluation
+v4-3-21,Animals,Shark,Ocean,evaluation
+v4-3-22,Animals,Monkey,Climb,evaluation
+v4-3-23,Animals,Snake,Scales,evaluation
+v4-3-24,Animals,Panda,Asia,evaluation
+v4-3-25,Animals,Octopus,Sea,evaluation
+v4-3-26,Animals,Flamingo,Bird,pilot
+v4-3-27,Animals,Sloth,Tree,pilot
+v4-3-28,Animals,Camel,Ride,pilot
+v4-3-29,Animals,Raccoon,Night,pilot
+v4-3-30,Animals,Frog,Pond,pilot
+v4-4-01,Food & Drinks,Pizza,Baked,evaluation
+v4-4-02,Food & Drinks,Apple,Sweet,evaluation
+v4-4-03,Food & Drinks,Tiramisu,Creamy,evaluation
+v4-4-04,Food & Drinks,Bread,Grain,evaluation
+v4-4-05,Food & Drinks,Chocolate,Dessert,evaluation
+v4-4-06,Food & Drinks,Banana,Healthy,evaluation
+v4-4-07,Food & Drinks,Cookie,Baked,evaluation
+v4-4-08,Food & Drinks,Rice,White,evaluation
+v4-4-09,Food & Drinks,Spaghetti,Grain,evaluation
+v4-4-10,Food & Drinks,Cheese,Snack,evaluation
+v4-4-11,Food & Drinks,Burger,Grill,evaluation
+v4-4-12,Food & Drinks,Sushi,Chopsticks,evaluation
+v4-4-13,Food & Drinks,Pancakes,Breakfast,evaluation
+v4-4-14,Food & Drinks,Avocado,Green,evaluation
+v4-4-15,Food & Drinks,Ice Cream,Summer,evaluation
+v4-4-16,Food & Drinks,Egg,Breakfast,evaluation
+v4-4-17,Food & Drinks,Steak,Grill,evaluation
+v4-4-18,Food & Drinks,Lasagna,Oven,evaluation
+v4-4-19,Food & Drinks,Ramen,Japan,evaluation
+v4-4-20,Food & Drinks,Watermelon,Summer,evaluation
+v4-4-21,Food & Drinks,Big Mac,Double,evaluation
+v4-4-22,Food & Drinks,Chicken Nuggets,Dip,evaluation
+v4-4-23,Food & Drinks,French Fries,Salty,evaluation
+v4-4-24,Food & Drinks,Hot Dog,Mustard,evaluation
+v4-4-25,Food & Drinks,Burrito,Beans,evaluation
+v4-4-26,Food & Drinks,Donut,Glaze,pilot
+v4-4-27,Food & Drinks,Milkshake,Straw,pilot
+v4-4-28,Food & Drinks,Kebab,Late night,pilot
+v4-4-29,Food & Drinks,Taco,Crunchy,pilot
+v4-4-30,Food & Drinks,Churros,Sugar,pilot
+v4-5-01,Movies & Film Franchises,The Lord of the Rings,Journey,evaluation
+v4-5-02,Movies & Film Franchises,Pirates of the Caribbean,Captain,evaluation
+v4-5-03,Movies & Film Franchises,Back to the Future,Car,evaluation
+v4-5-04,Movies & Film Franchises,Forrest Gump,Childhood,evaluation
+v4-5-05,Movies & Film Franchises,The Godfather,Family,evaluation
+v4-5-06,Movies & Film Franchises,Pulp Fiction,Dance,evaluation
+v4-5-07,Movies & Film Franchises,Inception,Architecture,evaluation
+v4-5-08,Movies & Film Franchises,Interstellar,Corn,evaluation
+v4-5-09,Movies & Film Franchises,Gladiator,Emperor,evaluation
+v4-5-10,Movies & Film Franchises,Transformers,Machines,evaluation
+v4-5-11,Movies & Film Franchises,Terminator,Future,evaluation
+v4-5-12,Movies & Film Franchises,Indiana Jones,Treasure,evaluation
+v4-5-13,Movies & Film Franchises,James Bond,Tuxedo,evaluation
+v4-5-14,Movies & Film Franchises,Mission: Impossible,Stunts,evaluation
+v4-5-15,Movies & Film Franchises,E.T.,Bike,evaluation
+v4-5-16,Movies & Film Franchises,Jaws,Music,evaluation
+v4-5-17,Movies & Film Franchises,Mean Girls,School,evaluation
+v4-5-18,Movies & Film Franchises,Grease,Fifties,evaluation
+v4-5-19,Movies & Film Franchises,Mamma Mia!,Wedding,evaluation
+v4-5-20,Movies & Film Franchises,The Hunger Games,Survival,evaluation
+v4-5-21,Movies & Film Franchises,Twilight,Forest,evaluation
+v4-5-22,Movies & Film Franchises,Kung Fu Panda,Noodles,evaluation
+v4-5-23,Movies & Film Franchises,Ice Age,Migration,evaluation
+v4-5-24,Movies & Film Franchises,Madagascar,Zoo,evaluation
+v4-5-25,Movies & Film Franchises,John Wick,Suit,evaluation
+v4-5-26,Movies & Film Franchises,Jumanji,Drums,pilot
+v4-5-27,Movies & Film Franchises,Ghostbusters,Slime,pilot
+v4-5-28,Movies & Film Franchises,Men in Black,Flash,pilot
+v4-5-29,Movies & Film Franchises,Dune,Desert,pilot
+v4-5-30,Movies & Film Franchises,Mad Max,Desert,pilot
+v4-6-01,Famous People & Celebrities,Elon Musk,Business,evaluation
+v4-6-02,Famous People & Celebrities,Barack Obama,Speeches,evaluation
+v4-6-03,Famous People & Celebrities,Beyoncé,Performance,evaluation
+v4-6-04,Famous People & Celebrities,Cristiano Ronaldo,Sports,evaluation
+v4-6-05,Famous People & Celebrities,Taylor Swift,Music,evaluation
+v4-6-06,Famous People & Celebrities,LeBron James,Sports,evaluation
+v4-6-07,Famous People & Celebrities,Rihanna,Business,evaluation
+v4-6-08,Famous People & Celebrities,Leonardo DiCaprio,Activism,evaluation
+v4-6-09,Famous People & Celebrities,Dwayne Johnson,Fitness,evaluation
+v4-6-10,Famous People & Celebrities,Kim Kardashian,Influence,evaluation
+v4-6-11,Famous People & Celebrities,Shakira,Performance,evaluation
+v4-6-12,Famous People & Celebrities,Zendaya,Acting,evaluation
+v4-6-13,Famous People & Celebrities,Selena Gomez,Entertainment,evaluation
+v4-6-14,Famous People & Celebrities,Kylie Jenner,Makeup,evaluation
+v4-6-15,Famous People & Celebrities,MrBeast,Money,evaluation
+v4-6-16,Famous People & Celebrities,Oprah,Host,evaluation
+v4-6-17,Famous People & Celebrities,Keanu Reeves,Nice guy,evaluation
+v4-6-18,Famous People & Celebrities,Mark Zuckerberg,Business,evaluation
+v4-6-19,Famous People & Celebrities,Martha Stewart,Lifestyle,evaluation
+v4-6-20,Famous People & Celebrities,Snoop Dogg,Music,evaluation
+v4-6-21,Famous People & Celebrities,Dolly Parton,Wigs,evaluation
+v4-6-22,Famous People & Celebrities,Tom Hanks,Nice,evaluation
+v4-6-23,Famous People & Celebrities,Jennifer Lopez,Dance,evaluation
+v4-6-24,Famous People & Celebrities,Ellen DeGeneres,Dance,evaluation
+v4-6-25,Famous People & Celebrities,Gordon Ramsay,Yelling,evaluation
+v4-6-26,Famous People & Celebrities,Dr. Phil,Mustache,pilot
+v4-6-27,Famous People & Celebrities,Jimmy Kimmel,Talk show,pilot
+v4-6-28,Famous People & Celebrities,Judge Judy,Strict,pilot
+v4-6-29,Famous People & Celebrities,Steve Harvey,Mustache,pilot
+v4-6-30,Famous People & Celebrities,Serena Williams,Sports,pilot

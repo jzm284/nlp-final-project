@@ -1,0 +1,203 @@
+{
+  "code_hash": "8579f8ae828e67c74cc2656d21212bd61882adf8a3b76292a7d110003f6dbe9d",
+  "conditions": [
+    {
+      "detector_technique": "ZS",
+      "id": "C1",
+      "imposter_model": "8B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C2",
+      "imposter_model": "70B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "70B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C5",
+      "imposter_model": "8B",
+      "imposter_technique": "FS",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C6",
+      "imposter_model": "8B",
+      "imposter_technique": "COT",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "COT",
+      "id": "C8",
+      "imposter_model": "8B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "8B"
+    }
+  ],
+  "config": {
+    "budget_usd": 1.0,
+    "concurrency": 4,
+    "cot_max_tokens": 256,
+    "demonstrations": "data/demonstrations.json",
+    "game_workers": 4,
+    "max_attempts": 3,
+    "max_tokens": 32,
+    "pilot_categories": [
+      "Disney & Pixar",
+      "Famous People & Celebrities"
+    ],
+    "routes": {
+      "70B": {
+        "endpoint_metadata": {
+          "context_length": 131072,
+          "latency_last_30m": null,
+          "max_completion_tokens": 32768,
+          "max_prompt_tokens": null,
+          "model_id": "meta-llama/llama-3.3-70b-instruct",
+          "model_name": "Meta: Llama 3.3 70B Instruct",
+          "name": "Groq | meta-llama/llama-3.3-70b-instruct",
+          "native_tools": {},
+          "pricing": {
+            "completion": "0.00000079",
+            "discount": 0,
+            "input_cache_read": "0.000000295",
+            "prompt": "0.00000059"
+          },
+          "provider_name": "Groq",
+          "quantization": "unknown",
+          "service_tier": null,
+          "status": 0,
+          "supported_parameters": [
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "seed",
+            "response_format",
+            "tools",
+            "tool_choice"
+          ],
+          "supports_diarization": false,
+          "supports_image_reference": false,
+          "supports_implicit_caching": true,
+          "supports_multiple_audio_references": false,
+          "supports_tool_choice": {
+            "auto": true,
+            "function": true,
+            "none": true,
+            "required": true
+          },
+          "supports_voice_cloning": false,
+          "tag": "groq",
+          "throughput_last_30m": null,
+          "uptime_last_1d": 100,
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100
+        },
+        "input_usd_per_million": 0.59,
+        "model": "meta-llama/llama-3.3-70b-instruct",
+        "output_usd_per_million": 0.7899999999999999,
+        "provider_name": "Groq",
+        "provider_slug": "groq",
+        "quantization": "unknown",
+        "verified_at": "2026-12-11T00:51:42.145143+00:00"
+      },
+      "8B": {
+        "endpoint_metadata": {
+          "context_length": 131072,
+          "latency_last_30m": null,
+          "max_completion_tokens": 117964,
+          "max_prompt_tokens": null,
+          "model_id": "meta-llama/llama-3.1-8b-instruct",
+          "model_name": "Meta: Llama 3.1 8B Instruct",
+          "name": "Groq | meta-llama/llama-3.1-8b-instruct",
+          "native_tools": {},
+          "pricing": {
+            "completion": "0.00000008",
+            "discount": 0,
+            "input_cache_read": "0.000000025",
+            "prompt": "0.00000005"
+          },
+          "provider_name": "Groq",
+          "quantization": "unknown",
+          "service_tier": null,
+          "status": 0,
+          "supported_parameters": [
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "seed",
+            "response_format",
+            "tools",
+            "tool_choice"
+          ],
+          "supports_diarization": false,
+          "supports_image_reference": false,
+          "supports_implicit_caching": true,
+          "supports_multiple_audio_references": false,
+          "supports_tool_choice": {
+            "auto": true,
+            "function": true,
+            "none": true,
+            "required": true
+          },
+          "supports_voice_cloning": false,
+          "tag": "groq",
+          "throughput_last_30m": null,
+          "uptime_last_1d": 100,
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100
+        },
+        "input_usd_per_million": 0.049999999999999996,
+        "model": "meta-llama/llama-3.1-8b-instruct",
+        "output_usd_per_million": 0.08,
+        "provider_name": "Groq",
+        "provider_slug": "groq",
+        "quantization": "unknown",
+        "verified_at": "2026-12-11T00:51:42.145143+00:00"
+      }
+    },
+    "seed": 20261127,
+    "temperature": 0.6,
+    "timeout_seconds": 60,
+    "top_p": 0.95,
+    "version": "hint-loss-v4",
+    "words": "data/words.csv"
+  },
+  "config_hash": "b9aad78bc9c012831ad3395190ec20e809d0c0da2c30f1423606566b7475a369",
+  "cost_guard": "Best effort; ambiguous requests retain maximum reservations. Use a provider key limit.",
+  "created_at": "2026-12-11T00:51:55.619688+00:00",
+  "demonstrations_hash": "1b121cb143cc1c7393f653ee5727144043d57ebb3d61b0b7ba8887b1677d7ce3",
+  "games_per_condition": 10,
+  "git_commit": "21bee4cbbea15dc6b7645ab78fc467551d077ac1",
+  "guess_rule": "Imposter disclosure of the secret on a clue turn immediately loses, without correction",
+  "max_action_corrections": 1,
+  "mode": "live",
+  "package_versions": {
+    "httpx": "0.29.0",
+    "imposter-experiments": "0.1.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "openai": "2.54.0",
+    "python": "3.12.5",
+    "python-dotenv": "1.2.4"
+  },
+  "parser_version": "hint-loss-v4",
+  "prompt_hash": "dd97c159cbdafb0b4b00cabc9c8025bd77e433add385bae7d03360dc839ae9f8",
+  "prompt_version": "hint-loss-v4",
+  "protocol_hash": "b9f5c0dd9ef6a31dc5c05608137e013029d57d213a5e70df87ae983d657798cf",
+  "remote_determinism": false,
+  "response_format": {
+    "type": "json_object"
+  },
+  "review_receipt": null,
+  "run_id": "groq-hint-v4-pilot50",
+  "sampling_rule": "Uniform category, then uniform pair within split, with replacement; matched across conditions",
+  "schedule_hash": "981c4857c7ad87c94e5de1f6dfae848bf4fac561dbd8734db545a050ba1ee3f2",
+  "split": "pilot",
+  "word_bank_hash": "5d98ffa3690e2cf07a6659962c0d13621a1f1f2ff7baafc1260b7c077d5fe809"
+}

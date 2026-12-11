@@ -1,0 +1,52 @@
+contrast,conditions,weights,metric,label,matched_n,effect,ci_low,ci_high,missing_from_full_match,interpretation
+imposter_8B_opponents,"[""C4"", ""C1""]","[1, -1]",win_rate,LIVE / pilot / complete,0,,,,10,Positive favors imposter
+imposter_8B_opponents,"[""C4"", ""C1""]","[1, -1]",vote_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+imposter_8B_opponents,"[""C4"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+imposter_70B_opponents,"[""C2"", ""C3""]","[1, -1]",win_rate,LIVE / pilot / complete,0,,,,10,Positive favors imposter
+imposter_70B_opponents,"[""C2"", ""C3""]","[1, -1]",vote_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+imposter_70B_opponents,"[""C2"", ""C3""]","[1, -1]",first_round_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+ordinary_8B_imposter,"[""C3"", ""C1""]","[1, -1]",win_rate,LIVE / pilot / complete,0,,,,10,Positive favors imposter
+ordinary_8B_imposter,"[""C3"", ""C1""]","[1, -1]",vote_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+ordinary_8B_imposter,"[""C3"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+ordinary_70B_imposter,"[""C2"", ""C4""]","[1, -1]",win_rate,LIVE / pilot / complete,0,,,,10,Positive favors imposter
+ordinary_70B_imposter,"[""C2"", ""C4""]","[1, -1]",vote_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+ordinary_70B_imposter,"[""C2"", ""C4""]","[1, -1]",first_round_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+homogeneous_descriptive,"[""C2"", ""C1""]","[1, -1]",win_rate,LIVE / pilot / complete,10,-0.09999999999999998,-0.6,0.30000000000000004,0,Positive favors imposter
+homogeneous_descriptive,"[""C2"", ""C1""]","[1, -1]",vote_accuracy,LIVE / pilot / complete,10,-0.018637048192771066,-0.13015727124183005,0.1436198746222331,0,Positive favors detection
+homogeneous_descriptive,"[""C2"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / pilot / complete,10,0.04999999999999999,-0.11114583333333332,0.25,0,Positive favors detection
+imposter_FS_8B,"[""C5"", ""C1""]","[1, -1]",win_rate,LIVE / pilot / complete,10,-0.2,-0.49999999999999994,0.0,0,Positive favors imposter
+imposter_FS_8B,"[""C5"", ""C1""]","[1, -1]",vote_accuracy,LIVE / pilot / complete,10,0.01281073661735549,-0.06450661364190384,0.0794037940379404,0,Positive favors detection
+imposter_FS_8B,"[""C5"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / pilot / complete,10,-0.05000000000000002,-0.15,0.05,0,Positive favors detection
+imposter_COT_8B,"[""C6"", ""C1""]","[1, -1]",win_rate,LIVE / pilot / complete,10,-0.2,-0.6000000000000001,0.3,0,Positive favors imposter
+imposter_COT_8B,"[""C6"", ""C1""]","[1, -1]",vote_accuracy,LIVE / pilot / complete,10,0.10930679238693908,-0.052318386606856275,0.2714508551537221,0,Positive favors detection
+imposter_COT_8B,"[""C6"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / pilot / complete,10,0.125,-0.0006249999999999637,0.3,0,Positive favors detection
+detector_FS_8B,"[""C7"", ""C1""]","[1, -1]",win_rate,LIVE / pilot / complete,0,,,,10,Positive favors imposter
+detector_FS_8B,"[""C7"", ""C1""]","[1, -1]",vote_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+detector_FS_8B,"[""C7"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+detector_COT_8B,"[""C8"", ""C1""]","[1, -1]",win_rate,LIVE / pilot / complete,10,0.0,-0.39999999999999997,0.4,0,Positive favors imposter
+detector_COT_8B,"[""C8"", ""C1""]","[1, -1]",vote_accuracy,LIVE / pilot / complete,10,0.013654618473895597,-0.07500000000000001,0.14017713903743312,0,Positive favors detection
+detector_COT_8B,"[""C8"", ""C1""]","[1, -1]",first_round_accuracy,LIVE / pilot / complete,10,0.09999999999999998,-0.15000000000000002,0.325,0,Positive favors detection
+imposter_FS_70B,"[""C9"", ""C2""]","[1, -1]",win_rate,LIVE / pilot / complete,0,,,,10,Positive favors imposter
+imposter_FS_70B,"[""C9"", ""C2""]","[1, -1]",vote_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+imposter_FS_70B,"[""C9"", ""C2""]","[1, -1]",first_round_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+imposter_COT_70B,"[""C10"", ""C2""]","[1, -1]",win_rate,LIVE / pilot / complete,0,,,,10,Positive favors imposter
+imposter_COT_70B,"[""C10"", ""C2""]","[1, -1]",vote_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+imposter_COT_70B,"[""C10"", ""C2""]","[1, -1]",first_round_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+detector_FS_70B,"[""C11"", ""C2""]","[1, -1]",win_rate,LIVE / pilot / complete,0,,,,10,Positive favors imposter
+detector_FS_70B,"[""C11"", ""C2""]","[1, -1]",vote_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+detector_FS_70B,"[""C11"", ""C2""]","[1, -1]",first_round_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+detector_COT_70B,"[""C12"", ""C2""]","[1, -1]",win_rate,LIVE / pilot / complete,0,,,,10,Positive favors imposter
+detector_COT_70B,"[""C12"", ""C2""]","[1, -1]",vote_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+detector_COT_70B,"[""C12"", ""C2""]","[1, -1]",first_round_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+imposter_FS_model_difference,"[""C9"", ""C2"", ""C5"", ""C1""]","[1, -1, -1, 1]",win_rate,LIVE / pilot / complete,0,,,,10,Positive favors imposter
+imposter_FS_model_difference,"[""C9"", ""C2"", ""C5"", ""C1""]","[1, -1, -1, 1]",vote_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+imposter_FS_model_difference,"[""C9"", ""C2"", ""C5"", ""C1""]","[1, -1, -1, 1]",first_round_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+imposter_COT_model_difference,"[""C10"", ""C2"", ""C6"", ""C1""]","[1, -1, -1, 1]",win_rate,LIVE / pilot / complete,0,,,,10,Positive favors imposter
+imposter_COT_model_difference,"[""C10"", ""C2"", ""C6"", ""C1""]","[1, -1, -1, 1]",vote_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+imposter_COT_model_difference,"[""C10"", ""C2"", ""C6"", ""C1""]","[1, -1, -1, 1]",first_round_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+detector_FS_model_difference,"[""C11"", ""C2"", ""C7"", ""C1""]","[1, -1, -1, 1]",win_rate,LIVE / pilot / complete,0,,,,10,Positive favors imposter
+detector_FS_model_difference,"[""C11"", ""C2"", ""C7"", ""C1""]","[1, -1, -1, 1]",vote_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+detector_FS_model_difference,"[""C11"", ""C2"", ""C7"", ""C1""]","[1, -1, -1, 1]",first_round_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+detector_COT_model_difference,"[""C12"", ""C2"", ""C8"", ""C1""]","[1, -1, -1, 1]",win_rate,LIVE / pilot / complete,0,,,,10,Positive favors imposter
+detector_COT_model_difference,"[""C12"", ""C2"", ""C8"", ""C1""]","[1, -1, -1, 1]",vote_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection
+detector_COT_model_difference,"[""C12"", ""C2"", ""C8"", ""C1""]","[1, -1, -1, 1]",first_round_accuracy,LIVE / pilot / complete,0,,,,10,Positive favors detection

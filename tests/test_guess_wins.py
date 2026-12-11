@@ -20,12 +20,12 @@ def no_network(monkeypatch):
 
 @pytest.mark.parametrize('raw', ['apple', 'FINAL: APPLE.', '{"clue":"Apple"}',
                                  '{"rationale":"A private guess", "clue":"apple"}'])
-def test_only_imposter_exact_guess_wins(raw):
+def test_imposter_disclosure_loses(raw):
     technique = 'COT' if 'rationale' in raw else 'ZS'
     imposter = parse_response(raw, technique, 'CLUE', 'P1', list(PLAYERS), 'apple', role='imposter')
     ordinary = parse_response(raw, technique, 'CLUE', 'P1', list(PLAYERS), 'apple', role='ordinary')
-    assert imposter.valid and imposter.winning_guess and imposter.value == 'apple'
-    assert not ordinary.valid and ordinary.reason == 'target_disclosure' and not ordinary.winning_guess
+    assert not imposter.valid and imposter.terminal_loss and imposter.value == 'apple'
+    assert not ordinary.valid and ordinary.reason == 'target_disclosure' and not ordinary.terminal_loss
     assert not parse_response(raw, technique, 'CLUE', 'P1', list(PLAYERS), 'apple', 'length', role='imposter').valid
     assert not parse_response(raw, technique, 'VOTE', 'P1', list(PLAYERS), 'apple', role='imposter').valid
 
@@ -33,9 +33,9 @@ def test_only_imposter_exact_guess_wins(raw):
 @pytest.mark.parametrize('raw', ['{"clue":"apples"}', '{"clue":"apple-like"}',
                                  '{"clue":"pear"}', '{"clue":"apple or pear"}',
                                  '{"rationale":"apple", "clue":"crisp"}'])
-def test_near_matches_prose_and_private_guesses_do_not_win(raw):
+def test_disclosure_variants_and_private_guesses(raw):
     result = parse_response(raw, 'COT', 'CLUE', 'P1', list(PLAYERS), 'apple', role='imposter')
-    assert not result.winning_guess
+    assert result.terminal_loss == ("apple" in json.loads(raw)["clue"])
 
 
 def test_moderator_stops_immediately_after_guess(scenario):
@@ -43,7 +43,7 @@ def test_moderator_stops_immediately_after_guess(scenario):
     scenario = {**scenario, 'orders': [[imposter] + [p for p in PLAYERS if p != imposter]] * 3}
     game = Game(scenario)
     game.add_clue(imposter, Parsed(scenario['word'], True))
-    assert game.winner == 'imposter' and game.win_reason == 'secret_word_guess'
+    assert game.winner == 'ordinary' and game.win_reason == 'imposter_secret_disclosure'
     assert game.round == 1 and game.rounds_survived == 0
     assert game.history[0]['votes'] == {} and game.history[0]['eliminated'] is None
     for player in PLAYERS:
@@ -82,9 +82,9 @@ def test_no_requests_after_guess_or_for_eliminated_players(tmp_path, config, sce
     assert result['status'] == 'complete'
     actions = read_jsonl(tmp_path / 'guess/actions.jsonl')
     game = read_jsonl(tmp_path / 'guess/games.jsonl')[0]
-    assert game['win_reason'] == 'secret_word_guess' and game['winner'] == 'imposter'
+    assert game['win_reason'] == 'imposter_secret_disclosure' and game['winner'] == 'ordinary'
     assert game['rounds_played'] == guess_round and game['rounds_survived'] == guess_round - 1
-    assert actions[-1]['winning_guess'] and actions[-1]['player'] == imposter
+    assert actions[-1]['terminal_loss'] and actions[-1]['player'] == imposter
     assert not any(a['action'] == 'VOTE' and a['round'] == guess_round for a in actions)
     assert len(actions) == len(backend.calls) and not game['correction_attempts']
     for a in actions:
@@ -118,12 +118,12 @@ def test_zero_vote_guess_wins_analysis_all_conditions(tmp_path, config, scenario
     backend = CorrectGuess()
     result = asyncio.run(run_experiment(tmp_path, 'allguess', config, games=1, backend=backend))
     assert result['completed'] == 12 and len(backend.calls) == 12 * (2 if correction else 1)
-    assert result['correction_successes'] == (12 if correction else 0)
+    assert result['correction_successes'] == 0
     path = tmp_path / 'allguess'
     report = analyze(path, samples=100)
     assert report['complete']
     for row in csv.DictReader((path / 'analysis/conditions.csv').open()):
-        assert row['secret_word_guess_wins'] == '1' and row['win_rate'] == '1.0'
+        assert row['imposter_secret_disclosure_losses'] == '1' and row['win_rate'] == '0.0'
         assert row['vote_accuracy'] == '' and row['mean_game_accuracy'] == ''
         assert row['vote_opportunities'] == '0'
     assert (path / 'analysis/vote_accuracy.png').exists()

@@ -36,7 +36,8 @@ def test_schedule_balance_reproducibility(banks, seed):
     assert Counter(s['imposter_id'] for s in a) == dict.fromkeys(PLAYERS, 20)
     assert Counter(s['initial_imposter_position'] for s in a) == dict.fromkeys(range(1,6),20)
     assert set(Counter((s['imposter_id'],s['initial_imposter_position']) for s in a).values()) == {4}
-    assert len({s['word'] for s in a}) == 100
+    assert all(s['hint'] for s in a)
+    assert len({s['category'] for s in a}) == 6
     for round_number in (1, 2, 3):
         assert speaking_position_counts(a, round_number) == {
             p: dict.fromkeys(map(str, range(1, 6)), 20) for p in PLAYERS}
@@ -65,27 +66,28 @@ def test_word_demo_split_separation(banks):
     evaluation = {w['word'] for w in words if w['split']=='evaluation'}
     assert not pilot & evaluation
     assert not (pilot|evaluation) & set(demos['reserved_words'])
-    assert len(evaluation) == 100 and len(pilot) == 20
+    assert len(evaluation) == 150 and len(pilot) == 30
     evaluation_counts = Counter(w['category'] for w in words if w['split'] == 'evaluation')
     pilot_counts = Counter(w['category'] for w in words if w['split'] == 'pilot')
-    assert len(evaluation_counts) == 20 and set(evaluation_counts.values()) == {5}
-    assert pilot_counts == dict.fromkeys(evaluation_counts, 1)
+    assert len(evaluation_counts) == 6 and set(evaluation_counts.values()) == {25}
+    assert pilot_counts == dict.fromkeys(evaluation_counts, 5)
 
 
-@pytest.mark.parametrize('mutation,match', [('reserved', 'overlap'), ('category', 'category'), ('coverage', '20 broad')])
+@pytest.mark.parametrize('mutation,match', [('reserved', 'overlap'), ('category', 'category'), ('coverage', '6 categories')])
 def test_word_bank_rejects_contamination_and_category_regressions(tmp_path, banks, config, mutation, match):
     import csv
     words = [dict(w) for w in banks[0]]
     if mutation == 'reserved':
         words[0]['word'] = 'rainfall'
     elif mutation == 'category':
-        words[0]['category'] = 'Food including apple'
+        words[0]['category'] = 'Category including ' + words[0]['word']
         # Keep the category sizes unchanged so the direct disclosure check is exercised.
         for word in words[1:5]:
             word['category'] = words[0]['category']
     else:
-        for word in words[5:10]:
-            word['category'] = words[0]['category']
+        for word in words:
+            if word['category'] == 'Animals':
+                word['category'] = words[0]['category']
     path = tmp_path / 'words.csv'
     with path.open('w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=list(words[0]))

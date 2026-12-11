@@ -82,7 +82,7 @@ def test_limited_model_does_not_hold_permit_or_block_other_model(tmp_path, confi
     asyncio.run(exercise())
 
 
-def test_resume_real_format_copy_preserves_completed_records_and_ledger(tmp_path):
+def test_new_protocol_refuses_legacy_resume_without_changing_ledger(tmp_path):
     root = Path(__file__).resolve().parents[1]
     source = root / 'backups/groq-json-main-pretransport-20261127'
     if not source.is_dir():
@@ -95,21 +95,12 @@ def test_resume_real_format_copy_preserves_completed_records_and_ledger(tmp_path
     old_validations = (target/'validations.jsonl').read_bytes()
     store = Store(target)
     try:
-        manifest, schedule, demos = prepare(store, 'groq-json-main', None, 'evaluation', 100,
-                                             list(CONDITIONS), True, resume=True)
-        assert len(store.games) == 108
-        assert manifest['protocol_hash'] == json.loads((target/'manifest.json').read_text())['protocol_hash']
-        scenario = next(s for s in schedule if f"groq-json-main/{s['scenario_id']}/C1" not in store.games)
-        cfg = manifest['config']
-        backend = Mock()
-        service = Service(cfg, backend, store, live=False)
-        asyncio.run(play(service, store, scenario, CONDITIONS['C1'], 'groq-json-main', demos))
-        assert len(store.games) == 109
-        assert (target/'games.jsonl').read_bytes().startswith(old_games)
-        assert (target/'attempts.jsonl').read_bytes().startswith(old_attempts)
-        assert (target/'actions.jsonl').read_bytes().startswith(old_actions)
-        assert (target/'validations.jsonl').read_bytes().startswith(old_validations)
-        assert len({g['game_id'] for g in read_jsonl(target/'games.jsonl')}) == 109
-        assert accounting(store.attempts)['guard_spend_usd'] >= .260114
+        with pytest.raises(ValueError, match='Code or dependencies changed'):
+            prepare(store, 'groq-json-main', None, 'evaluation', 100,
+                    list(CONDITIONS), True, resume=True)
+        assert (target/'games.jsonl').read_bytes() == old_games
+        assert (target/'attempts.jsonl').read_bytes() == old_attempts
+        assert (target/'actions.jsonl').read_bytes() == old_actions
+        assert (target/'validations.jsonl').read_bytes() == old_validations
     finally:
         store.close()

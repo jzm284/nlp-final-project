@@ -1,0 +1,7 @@
+{
+  "max_concurrency": 2,
+  "max_cooldown_seconds": 300.0,
+  "max_interval_seconds": 10.0,
+  "min_interval_seconds": 1.0,
+  "rate_limit_cooldown_seconds": 60.0
+}

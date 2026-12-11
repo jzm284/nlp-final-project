@@ -191,7 +191,7 @@ def test_provider_metadata_and_sdk_request(tmp_path,config,monkeypatch,size,tech
     r=run(exercise())
     assert r['actual_cost_usd']==.000028 and r['provider']=='Fixture' and r['total_tokens']==24
     body=captured[0]
-    assert body['max_tokens']==(256 if technique == 'COT' else 32)
+    assert body['max_tokens'] == config['cot_max_tokens' if technique == 'COT' else 'max_tokens']
     assert body['temperature']==.6 and body['top_p']==.95 and body['model']==MODELS[size]
     assert body['response_format']=={'type':'json_object'}
     assert body['provider']['allow_fallbacks'] is False and body['provider']['only']==['fixture/fp16']

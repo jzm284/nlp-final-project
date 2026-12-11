@@ -1,9 +1,9 @@
 {
-  "version": "protocol-v2",
+  "version": "private-guess-v5",
   "seed": 20261127,
   "temperature": 0.6,
   "top_p": 0.95,
-  "max_tokens": 32,
+  "max_tokens": 64,
   "cot_max_tokens": 256,
   "timeout_seconds": 60,
   "max_attempts": 3,

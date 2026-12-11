@@ -1,0 +1,20 @@
+{
+  "domains": {
+    "global": {
+      "cooldown_until_unix": 1796950816.100873,
+      "interval_seconds": 0.1,
+      "rate_limit_count": 0
+    },
+    "model:70B": {
+      "cooldown_until_unix": 1796950816.1008792,
+      "interval_seconds": 0.1,
+      "rate_limit_count": 0
+    },
+    "model:8B": {
+      "cooldown_until_unix": 1796950816.100877,
+      "interval_seconds": 0.1,
+      "rate_limit_count": 0
+    }
+  },
+  "version": 2
+}

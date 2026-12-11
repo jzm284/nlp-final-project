@@ -103,7 +103,7 @@ def test_prompt_contract_uses_only_permitted_information(scenario, banks):
             context = json.loads(prompt[1]['content'])
             assert ('PRIVATE_TARGET' in json.dumps(prompt)) == (view.role == 'ordinary')
             assert prompt[0]['content'].endswith('}')  # exact JSON contract, no terminal period
-            assert set(json.loads(prompt[0]['content'].splitlines()[-1])) == {action.lower()}
+            assert set(json.loads(prompt[0]['content'].splitlines()[-1])) == {action.lower()} | ({'inferred_secret'} if view.role == 'imposter' and action == 'CLUE' else set())
             if action == 'VOTE':
                 assert context['legal_vote_targets'] == [p for p in view.active_players if p != player]
                 assert context['legal_vote_targets'] == sorted(set(context['legal_vote_targets']))

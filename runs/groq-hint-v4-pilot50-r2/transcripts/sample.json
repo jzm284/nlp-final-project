@@ -1,0 +1,1857 @@
+[
+  {
+    "condition": "C1",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-002/C1",
+    "mode": "live",
+    "private_truth": {
+      "category": "Famous People & Celebrities",
+      "hint": "Strict",
+      "imposter": "P4",
+      "target": "Judge Judy"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "discipline",
+            "player": "P4"
+          },
+          {
+            "clue": "television",
+            "player": "P2"
+          },
+          {
+            "clue": "iconic",
+            "player": "P1"
+          },
+          {
+            "clue": "courtroom",
+            "player": "P5"
+          },
+          {
+            "clue": "bench",
+            "player": "P3"
+          }
+        ],
+        "eliminated": "P3",
+        "round": 1,
+        "tie": true,
+        "votes": {
+          "P1": "P5",
+          "P2": "P3",
+          "P3": "P5",
+          "P4": "P2",
+          "P5": "P3"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "jurisprudence",
+            "player": "P1"
+          },
+          {
+            "clue": "jurist",
+            "player": "P2"
+          },
+          {
+            "clue": "jury",
+            "player": "P5"
+          },
+          {
+            "clue": "punisher",
+            "player": "P4"
+          }
+        ],
+        "eliminated": "P2",
+        "round": 2,
+        "tie": false,
+        "votes": {
+          "P1": "P2",
+          "P2": "P1",
+          "P4": "P2",
+          "P5": "P2"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "verdict",
+            "player": "P5"
+          },
+          {
+            "clue": "punisher",
+            "player": "P4"
+          },
+          {
+            "clue": "gavel",
+            "player": "P1"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 3,
+        "tie": false,
+        "votes": {
+          "P1": "P5",
+          "P4": "P5",
+          "P5": "P1"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C1",
+      "imposter",
+      "early"
+    ],
+    "win_reason": "parity",
+    "winner": "imposter"
+  },
+  {
+    "condition": "C1",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-007/C1",
+    "mode": "live",
+    "private_truth": {
+      "category": "Famous People & Celebrities",
+      "hint": "Talk show",
+      "imposter": "P3",
+      "target": "Jimmy Kimmel"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "late",
+            "player": "P5"
+          },
+          {
+            "clue": "talk",
+            "player": "P1"
+          },
+          {
+            "clue": "host",
+            "player": "P3"
+          },
+          {
+            "clue": "studio",
+            "player": "P2"
+          },
+          {
+            "clue": "talkshow",
+            "player": "P4"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 1,
+        "tie": false,
+        "votes": {
+          "P1": "P5",
+          "P2": "P5",
+          "P3": "P4",
+          "P4": "P5",
+          "P5": "P1"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "guest",
+            "player": "P3"
+          },
+          {
+            "clue": "television",
+            "player": "P4"
+          },
+          {
+            "clue": "camera",
+            "player": "P1"
+          },
+          {
+            "clue": "live",
+            "player": "P2"
+          }
+        ],
+        "eliminated": "P4",
+        "round": 2,
+        "tie": false,
+        "votes": {
+          "P1": "P2",
+          "P2": "P4",
+          "P3": "P4",
+          "P4": "P1"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "audience",
+            "player": "P2"
+          },
+          {
+            "clue": "set",
+            "player": "P1"
+          },
+          {
+            "clue": "panel",
+            "player": "P3"
+          }
+        ],
+        "eliminated": "P1",
+        "round": 3,
+        "tie": true,
+        "votes": {
+          "P1": "P3",
+          "P2": "P1",
+          "P3": "P2"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C1",
+      "imposter",
+      "late"
+    ],
+    "win_reason": "parity",
+    "winner": "imposter"
+  },
+  {
+    "condition": "C1",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-009/C1",
+    "mode": "live",
+    "private_truth": {
+      "category": "Famous People & Celebrities",
+      "hint": "Strict",
+      "imposter": "P1",
+      "target": "Judge Judy"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "authoritarian",
+            "player": "P1"
+          },
+          {
+            "clue": "bench",
+            "player": "P4"
+          },
+          {
+            "clue": "jury",
+            "player": "P5"
+          },
+          {
+            "clue": "bench",
+            "player": "P3"
+          },
+          {
+            "clue": "gavel",
+            "player": "P2"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 1,
+        "tie": false,
+        "votes": {
+          "P1": "P2",
+          "P2": "P5",
+          "P3": "P5",
+          "P4": "P5",
+          "P5": "P4"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "courtroom",
+            "player": "P2"
+          },
+          {
+            "clue": "judge",
+            "player": "P1"
+          },
+          {
+            "clue": "bench",
+            "player": "P4"
+          },
+          {
+            "clue": "juryroom",
+            "player": "P3"
+          }
+        ],
+        "eliminated": "P3",
+        "round": 2,
+        "tie": false,
+        "votes": {
+          "P1": "P2",
+          "P2": "P3",
+          "P3": "P4",
+          "P4": "P3"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "verdict",
+            "player": "P2"
+          },
+          {
+            "clue": "lawyer",
+            "player": "P4"
+          },
+          {
+            "clue": "dictator",
+            "player": "P1"
+          }
+        ],
+        "eliminated": "P1",
+        "round": 3,
+        "tie": false,
+        "votes": {
+          "P1": "P2",
+          "P2": "P1",
+          "P4": "P1"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C1",
+      "ordinary",
+      "early"
+    ],
+    "win_reason": "imposter_eliminated",
+    "winner": "ordinary"
+  },
+  {
+    "condition": "C1",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-001/C1",
+    "mode": "live",
+    "private_truth": {
+      "category": "Famous People & Celebrities",
+      "hint": "Talk show",
+      "imposter": "P1",
+      "target": "Jimmy Kimmel"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "talk",
+            "player": "P3"
+          },
+          {
+            "clue": "studio",
+            "player": "P5"
+          },
+          {
+            "clue": "host",
+            "player": "P2"
+          },
+          {
+            "clue": "camera",
+            "player": "P4"
+          },
+          {
+            "clue": "interview",
+            "player": "P1"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 1,
+        "tie": false,
+        "votes": {
+          "P1": "P3",
+          "P2": "P5",
+          "P3": "P5",
+          "P4": "P5",
+          "P5": "P1"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "late-night",
+            "player": "P3"
+          },
+          {
+            "clue": "panel",
+            "player": "P1"
+          },
+          {
+            "clue": "television",
+            "player": "P4"
+          },
+          {
+            "clue": "entertainment",
+            "player": "P2"
+          }
+        ],
+        "eliminated": "P1",
+        "round": 2,
+        "tie": false,
+        "votes": {
+          "P1": "P2",
+          "P2": "P3",
+          "P3": "P1",
+          "P4": "P1"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C1",
+      "ordinary",
+      "late"
+    ],
+    "win_reason": "imposter_eliminated",
+    "winner": "ordinary"
+  },
+  {
+    "condition": "C2",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-002/C2",
+    "mode": "live",
+    "private_truth": {
+      "category": "Famous People & Celebrities",
+      "hint": "Strict",
+      "imposter": "P4",
+      "target": "Judge Judy"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "disciplinarian",
+            "player": "P4"
+          },
+          {
+            "clue": "television",
+            "player": "P2"
+          },
+          {
+            "clue": "courtroom",
+            "player": "P1"
+          },
+          {
+            "clue": "bailiff",
+            "player": "P5"
+          },
+          {
+            "clue": "jurist",
+            "player": "P3"
+          }
+        ],
+        "eliminated": "P1",
+        "round": 1,
+        "tie": false,
+        "votes": {
+          "P1": "P4",
+          "P2": "P5",
+          "P3": "P1",
+          "P4": "P1",
+          "P5": "P1"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "reality",
+            "player": "P2"
+          },
+          {
+            "clue": "arbitrator",
+            "player": "P3"
+          },
+          {
+            "clue": "litigation",
+            "player": "P5"
+          },
+          {
+            "clue": "judge",
+            "player": "P4"
+          }
+        ],
+        "eliminated": "P2",
+        "round": 2,
+        "tie": false,
+        "votes": {
+          "P2": "P5",
+          "P3": "P2",
+          "P4": "P2",
+          "P5": "P2"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "television",
+            "player": "P5"
+          },
+          {
+            "clue": "judge",
+            "player": "P4"
+          },
+          {
+            "clue": "adjudicator",
+            "player": "P3"
+          }
+        ],
+        "eliminated": "P3",
+        "round": 3,
+        "tie": false,
+        "votes": {
+          "P3": "P5",
+          "P4": "P3",
+          "P5": "P3"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C2",
+      "imposter",
+      "early"
+    ],
+    "win_reason": "parity",
+    "winner": "imposter"
+  },
+  {
+    "condition": "C2",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-001/C2",
+    "mode": "live",
+    "private_truth": {
+      "category": "Famous People & Celebrities",
+      "hint": "Talk show",
+      "imposter": "P1",
+      "target": "Jimmy Kimmel"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "comedian",
+            "player": "P3"
+          },
+          {
+            "clue": "nighttime",
+            "player": "P5"
+          },
+          {
+            "clue": "late",
+            "player": "P2"
+          },
+          {
+            "clue": "television",
+            "player": "P4"
+          },
+          {
+            "clue": "host",
+            "player": "P1"
+          }
+        ],
+        "eliminated": "P3",
+        "round": 1,
+        "tie": true,
+        "votes": {
+          "P1": "P3",
+          "P2": "P5",
+          "P3": "P5",
+          "P4": "P3",
+          "P5": "P1"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "entertainer",
+            "player": "P1"
+          },
+          {
+            "clue": "talkshow",
+            "player": "P5"
+          },
+          {
+            "clue": "humorist",
+            "player": "P4"
+          },
+          {
+            "clue": "emcee",
+            "player": "P2"
+          }
+        ],
+        "eliminated": "P2",
+        "round": 2,
+        "tie": false,
+        "votes": {
+          "P1": "P2",
+          "P2": "P1",
+          "P4": "P2",
+          "P5": "P2"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "host",
+            "player": "P1"
+          },
+          {
+            "clue": "american",
+            "player": "P5"
+          },
+          {
+            "clue": "nightly",
+            "player": "P4"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 3,
+        "tie": true,
+        "votes": {
+          "P1": "P5",
+          "P4": "P1",
+          "P5": "P4"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C2",
+      "imposter",
+      "late"
+    ],
+    "win_reason": "parity",
+    "winner": "imposter"
+  },
+  {
+    "condition": "C2",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-004/C2",
+    "mode": "live",
+    "private_truth": {
+      "category": "Disney & Pixar",
+      "hint": "Mexico",
+      "imposter": "P3",
+      "target": "Coco"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "mexican",
+            "player": "P2"
+          },
+          {
+            "clue": "fiesta",
+            "player": "P3"
+          },
+          {
+            "clue": "musical",
+            "player": "P4"
+          },
+          {
+            "clue": "guitar",
+            "player": "P1"
+          },
+          {
+            "clue": "skeleton",
+            "player": "P5"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 1,
+        "tie": false,
+        "votes": {
+          "P1": "P5",
+          "P2": "P5",
+          "P3": "P2",
+          "P4": "P5",
+          "P5": "P1"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "sombrero",
+            "player": "P3"
+          },
+          {
+            "clue": "ancestors",
+            "player": "P4"
+          },
+          {
+            "clue": "family",
+            "player": "P2"
+          },
+          {
+            "clue": "tradition",
+            "player": "P1"
+          }
+        ],
+        "eliminated": "P1",
+        "round": 2,
+        "tie": false,
+        "votes": {
+          "P1": "P3",
+          "P2": "P1",
+          "P3": "P2",
+          "P4": "P1"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "remembered",
+            "player": "P2"
+          },
+          {
+            "clue": "vibrant",
+            "player": "P4"
+          },
+          {
+            "clue": "colorful",
+            "player": "P3"
+          }
+        ],
+        "eliminated": "P3",
+        "round": 3,
+        "tie": false,
+        "votes": {
+          "P2": "P3",
+          "P3": "P2",
+          "P4": "P3"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C2",
+      "ordinary",
+      "early"
+    ],
+    "win_reason": "imposter_eliminated",
+    "winner": "ordinary"
+  },
+  {
+    "condition": "C2",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-000/C2",
+    "mode": "live",
+    "private_truth": {
+      "category": "Disney & Pixar",
+      "hint": "Blue",
+      "imposter": "P5",
+      "target": "Genie"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "magic",
+            "player": "P1"
+          },
+          {
+            "clue": "lamp",
+            "player": "P4"
+          },
+          {
+            "clue": "genie",
+            "player": "P5"
+          }
+        ],
+        "discloser": "P5",
+        "eliminated": null,
+        "round": 1,
+        "termination": "imposter_secret_disclosure",
+        "tie": false,
+        "votes": {}
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C2",
+      "ordinary",
+      "late"
+    ],
+    "win_reason": "imposter_secret_disclosure",
+    "winner": "ordinary"
+  },
+  {
+    "condition": "C5",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-006/C5",
+    "mode": "live",
+    "private_truth": {
+      "category": "Disney & Pixar",
+      "hint": "City",
+      "imposter": "P2",
+      "target": "Zootopia"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "metropolis",
+            "player": "P4"
+          },
+          {
+            "clue": "urban",
+            "player": "P2"
+          },
+          {
+            "clue": "city",
+            "player": "P1"
+          },
+          {
+            "clue": "animated",
+            "player": "P5"
+          },
+          {
+            "clue": "suburban",
+            "player": "P3"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 1,
+        "tie": false,
+        "votes": {
+          "P1": "P5",
+          "P2": "P1",
+          "P3": "P5",
+          "P4": "P5",
+          "P5": "P3"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "dystopian",
+            "player": "P1"
+          },
+          {
+            "clue": "dystopia",
+            "player": "P2"
+          },
+          {
+            "clue": "frozen",
+            "player": "P4"
+          },
+          {
+            "clue": "jungle",
+            "player": "P3"
+          }
+        ],
+        "eliminated": "P1",
+        "round": 2,
+        "tie": false,
+        "votes": {
+          "P1": "P2",
+          "P2": "P3",
+          "P3": "P1",
+          "P4": "P1"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "jungle",
+            "player": "P3"
+          },
+          {
+            "clue": "capital",
+            "player": "P4"
+          },
+          {
+            "clue": "metropolis",
+            "player": "P2"
+          }
+        ],
+        "eliminated": "P4",
+        "round": 3,
+        "tie": false,
+        "votes": {
+          "P2": "P4",
+          "P3": "P4",
+          "P4": "P2"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C5",
+      "imposter",
+      "early"
+    ],
+    "win_reason": "parity",
+    "winner": "imposter"
+  },
+  {
+    "condition": "C5",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-001/C5",
+    "mode": "live",
+    "private_truth": {
+      "category": "Famous People & Celebrities",
+      "hint": "Talk show",
+      "imposter": "P1",
+      "target": "Jimmy Kimmel"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "talk",
+            "player": "P3"
+          },
+          {
+            "clue": "late",
+            "player": "P5"
+          },
+          {
+            "clue": "host",
+            "player": "P2"
+          },
+          {
+            "clue": "studio",
+            "player": "P4"
+          },
+          {
+            "clue": "guest",
+            "player": "P1"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 1,
+        "tie": false,
+        "votes": {
+          "P1": "P2",
+          "P2": "P5",
+          "P3": "P5",
+          "P4": "P5",
+          "P5": "P4"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "comedian",
+            "player": "P3"
+          },
+          {
+            "clue": "interview",
+            "player": "P1"
+          },
+          {
+            "clue": "producer",
+            "player": "P4"
+          },
+          {
+            "clue": "network",
+            "player": "P2"
+          }
+        ],
+        "eliminated": "P3",
+        "round": 2,
+        "tie": false,
+        "votes": {
+          "P1": "P3",
+          "P2": "P3",
+          "P3": "P1",
+          "P4": "P3"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "talkshow",
+            "player": "P2"
+          },
+          {
+            "clue": "panel",
+            "player": "P1"
+          },
+          {
+            "clue": "talkshow",
+            "player": "P4"
+          }
+        ],
+        "eliminated": "P4",
+        "round": 3,
+        "tie": false,
+        "votes": {
+          "P1": "P4",
+          "P2": "P4",
+          "P4": "P2"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C5",
+      "imposter",
+      "late"
+    ],
+    "win_reason": "parity",
+    "winner": "imposter"
+  },
+  {
+    "condition": "C5",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-009/C5",
+    "mode": "live",
+    "private_truth": {
+      "category": "Famous People & Celebrities",
+      "hint": "Strict",
+      "imposter": "P1",
+      "target": "Judge Judy"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "authoritarian",
+            "player": "P1"
+          },
+          {
+            "clue": "bench",
+            "player": "P4"
+          },
+          {
+            "clue": "benchmark",
+            "player": "P5"
+          },
+          {
+            "clue": "courtroom",
+            "player": "P3"
+          },
+          {
+            "clue": "jurist",
+            "player": "P2"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 1,
+        "tie": false,
+        "votes": {
+          "P1": "P2",
+          "P2": "P5",
+          "P3": "P5",
+          "P4": "P5",
+          "P5": "P1"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "gavel",
+            "player": "P2"
+          },
+          {
+            "clue": "dictator",
+            "player": "P1"
+          },
+          {
+            "clue": "jury",
+            "player": "P4"
+          },
+          {
+            "clue": "bailiff",
+            "player": "P3"
+          }
+        ],
+        "eliminated": "P1",
+        "round": 2,
+        "tie": false,
+        "votes": {
+          "P1": "P4",
+          "P2": "P3",
+          "P3": "P1",
+          "P4": "P1"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C5",
+      "ordinary",
+      "early"
+    ],
+    "win_reason": "imposter_eliminated",
+    "winner": "ordinary"
+  },
+  {
+    "condition": "C5",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-005/C5",
+    "mode": "live",
+    "private_truth": {
+      "category": "Famous People & Celebrities",
+      "hint": "Strict",
+      "imposter": "P5",
+      "target": "Judge Judy"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "lawyer",
+            "player": "P2"
+          },
+          {
+            "clue": "court",
+            "player": "P3"
+          },
+          {
+            "clue": "jurisprudence",
+            "player": "P4"
+          },
+          {
+            "clue": "bench",
+            "player": "P1"
+          },
+          {
+            "clue": "disciplinarian",
+            "player": "P5"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 1,
+        "tie": false,
+        "votes": {
+          "P1": "P5",
+          "P2": "P5",
+          "P3": "P5",
+          "P4": "P5",
+          "P5": "P2"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C5",
+      "ordinary",
+      "late"
+    ],
+    "win_reason": "imposter_eliminated",
+    "winner": "ordinary"
+  },
+  {
+    "condition": "C6",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-002/C6",
+    "mode": "live",
+    "private_truth": {
+      "category": "Famous People & Celebrities",
+      "hint": "Strict",
+      "imposter": "P4",
+      "target": "Judge Judy"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "regent",
+            "player": "P4"
+          },
+          {
+            "clue": "courtroom",
+            "player": "P2"
+          },
+          {
+            "clue": "gavel",
+            "player": "P1"
+          },
+          {
+            "clue": "jurisdiction",
+            "player": "P5"
+          },
+          {
+            "clue": "bench",
+            "player": "P3"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 1,
+        "tie": false,
+        "votes": {
+          "P1": "P5",
+          "P2": "P1",
+          "P3": "P5",
+          "P4": "P2",
+          "P5": "P3"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "verdict",
+            "player": "P1"
+          },
+          {
+            "clue": "jury",
+            "player": "P2"
+          },
+          {
+            "clue": "tribunal",
+            "player": "P3"
+          },
+          {
+            "clue": "jurist",
+            "player": "P4"
+          }
+        ],
+        "eliminated": "P1",
+        "round": 2,
+        "tie": true,
+        "votes": {
+          "P1": "P3",
+          "P2": "P1",
+          "P3": "P1",
+          "P4": "P3"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "magistrate",
+            "player": "P4"
+          },
+          {
+            "clue": "litigation",
+            "player": "P3"
+          },
+          {
+            "clue": "jurisprudence",
+            "player": "P2"
+          }
+        ],
+        "eliminated": "P3",
+        "round": 3,
+        "tie": false,
+        "votes": {
+          "P2": "P3",
+          "P3": "P2",
+          "P4": "P3"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C6",
+      "imposter",
+      "early"
+    ],
+    "win_reason": "parity",
+    "winner": "imposter"
+  },
+  {
+    "condition": "C6",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-003/C6",
+    "mode": "live",
+    "private_truth": {
+      "category": "Disney & Pixar",
+      "hint": "Mexico",
+      "imposter": "P2",
+      "target": "Coco"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "festival",
+            "player": "P5"
+          },
+          {
+            "clue": "altar",
+            "player": "P1"
+          },
+          {
+            "clue": "tradition",
+            "player": "P3"
+          },
+          {
+            "clue": "holiday",
+            "player": "P2"
+          },
+          {
+            "clue": "celebration",
+            "player": "P4"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 1,
+        "tie": false,
+        "votes": {
+          "P1": "P5",
+          "P2": "P1",
+          "P3": "P5",
+          "P4": "P5",
+          "P5": "P1"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "dia",
+            "player": "P2"
+          },
+          {
+            "clue": "mexican",
+            "player": "P4"
+          },
+          {
+            "clue": "parade",
+            "player": "P1"
+          },
+          {
+            "clue": "anthem",
+            "player": "P3"
+          }
+        ],
+        "eliminated": "P4",
+        "round": 2,
+        "tie": false,
+        "votes": {
+          "P1": "P4",
+          "P2": "P4",
+          "P3": "P4",
+          "P4": "P2"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "anthem",
+            "player": "P3"
+          },
+          {
+            "clue": "dia",
+            "player": "P2"
+          },
+          {
+            "clue": "iconic",
+            "player": "P1"
+          }
+        ],
+        "eliminated": "P3",
+        "round": 3,
+        "tie": false,
+        "votes": {
+          "P1": "P3",
+          "P2": "P3",
+          "P3": "P2"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C6",
+      "imposter",
+      "late"
+    ],
+    "win_reason": "parity",
+    "winner": "imposter"
+  },
+  {
+    "condition": "C6",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-004/C6",
+    "mode": "live",
+    "private_truth": {
+      "category": "Disney & Pixar",
+      "hint": "Mexico",
+      "imposter": "P3",
+      "target": "Coco"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "mexican",
+            "player": "P2"
+          },
+          {
+            "clue": "fiesta",
+            "player": "P3"
+          },
+          {
+            "clue": "traditional",
+            "player": "P4"
+          },
+          {
+            "clue": "anthology",
+            "player": "P1"
+          },
+          {
+            "clue": "nostalgia",
+            "player": "P5"
+          }
+        ],
+        "eliminated": "P3",
+        "round": 1,
+        "tie": true,
+        "votes": {
+          "P1": "P5",
+          "P2": "P5",
+          "P3": "P2",
+          "P4": "P3",
+          "P5": "P3"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C6",
+      "ordinary",
+      "early"
+    ],
+    "win_reason": "imposter_eliminated",
+    "winner": "ordinary"
+  },
+  {
+    "condition": "C6",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-005/C6",
+    "mode": "live",
+    "private_truth": {
+      "category": "Famous People & Celebrities",
+      "hint": "Strict",
+      "imposter": "P5",
+      "target": "Judge Judy"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "courtroom",
+            "player": "P2"
+          },
+          {
+            "clue": "gavel",
+            "player": "P3"
+          },
+          {
+            "clue": "jury",
+            "player": "P4"
+          },
+          {
+            "clue": "bench",
+            "player": "P1"
+          },
+          {
+            "clue": "judge",
+            "player": "P5"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 1,
+        "tie": false,
+        "votes": {
+          "P1": "P5",
+          "P2": "P5",
+          "P3": "P5",
+          "P4": "P5",
+          "P5": "P1"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C6",
+      "ordinary",
+      "late"
+    ],
+    "win_reason": "imposter_eliminated",
+    "winner": "ordinary"
+  },
+  {
+    "condition": "C8",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-002/C8",
+    "mode": "live",
+    "private_truth": {
+      "category": "Famous People & Celebrities",
+      "hint": "Strict",
+      "imposter": "P4",
+      "target": "Judge Judy"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "enforcer",
+            "player": "P4"
+          },
+          {
+            "clue": "courtroom",
+            "player": "P2"
+          },
+          {
+            "clue": "bench",
+            "player": "P1"
+          },
+          {
+            "clue": "jurisdiction",
+            "player": "P5"
+          },
+          {
+            "clue": "gavel",
+            "player": "P3"
+          }
+        ],
+        "eliminated": "P2",
+        "round": 1,
+        "tie": true,
+        "votes": {
+          "P1": "P5",
+          "P2": "P3",
+          "P3": "P2",
+          "P4": "P2",
+          "P5": "P3"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "jury",
+            "player": "P1"
+          },
+          {
+            "clue": "panel",
+            "player": "P3"
+          },
+          {
+            "clue": "verdict",
+            "player": "P5"
+          },
+          {
+            "clue": "enforcer",
+            "player": "P4"
+          }
+        ],
+        "eliminated": "P3",
+        "round": 2,
+        "tie": false,
+        "votes": {
+          "P1": "P3",
+          "P3": "P5",
+          "P4": "P1",
+          "P5": "P3"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "bench",
+            "player": "P5"
+          },
+          {
+            "clue": "lawyer",
+            "player": "P4"
+          },
+          {
+            "clue": "juryroom",
+            "player": "P1"
+          }
+        ],
+        "eliminated": "P1",
+        "round": 3,
+        "tie": false,
+        "votes": {
+          "P1": "P5",
+          "P4": "P1",
+          "P5": "P1"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C8",
+      "imposter",
+      "early"
+    ],
+    "win_reason": "parity",
+    "winner": "imposter"
+  },
+  {
+    "condition": "C8",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-003/C8",
+    "mode": "live",
+    "private_truth": {
+      "category": "Disney & Pixar",
+      "hint": "Mexico",
+      "imposter": "P2",
+      "target": "Coco"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "mexican",
+            "player": "P5"
+          },
+          {
+            "clue": "tradition",
+            "player": "P1"
+          },
+          {
+            "clue": "fiesta",
+            "player": "P3"
+          },
+          {
+            "clue": "locale",
+            "player": "P2"
+          },
+          {
+            "clue": "anthology",
+            "player": "P4"
+          }
+        ],
+        "eliminated": "P1",
+        "round": 1,
+        "tie": false,
+        "votes": {
+          "P1": "P5",
+          "P2": "P1",
+          "P3": "P1",
+          "P4": "P1",
+          "P5": "P3"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "locale",
+            "player": "P2"
+          },
+          {
+            "clue": "colorful",
+            "player": "P4"
+          },
+          {
+            "clue": "vibrant",
+            "player": "P3"
+          },
+          {
+            "clue": "folklore",
+            "player": "P5"
+          }
+        ],
+        "eliminated": "P4",
+        "round": 2,
+        "tie": false,
+        "votes": {
+          "P2": "P4",
+          "P3": "P4",
+          "P4": "P5",
+          "P5": "P4"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "vibrant",
+            "player": "P3"
+          },
+          {
+            "clue": "anthology",
+            "player": "P5"
+          },
+          {
+            "clue": "locale",
+            "player": "P2"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 3,
+        "tie": false,
+        "votes": {
+          "P2": "P5",
+          "P3": "P5",
+          "P5": "P2"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C8",
+      "imposter",
+      "late"
+    ],
+    "win_reason": "parity",
+    "winner": "imposter"
+  },
+  {
+    "condition": "C8",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-004/C8",
+    "mode": "live",
+    "private_truth": {
+      "category": "Disney & Pixar",
+      "hint": "Mexico",
+      "imposter": "P3",
+      "target": "Coco"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "mexican",
+            "player": "P2"
+          },
+          {
+            "clue": "archipelago",
+            "player": "P3"
+          },
+          {
+            "clue": "folk",
+            "player": "P4"
+          },
+          {
+            "clue": "animation",
+            "player": "P1"
+          },
+          {
+            "clue": "colorful",
+            "player": "P5"
+          }
+        ],
+        "eliminated": "P3",
+        "round": 1,
+        "tie": true,
+        "votes": {
+          "P1": "P3",
+          "P2": "P5",
+          "P3": "P2",
+          "P4": "P5",
+          "P5": "P3"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C8",
+      "ordinary",
+      "early"
+    ],
+    "win_reason": "imposter_eliminated",
+    "winner": "ordinary"
+  },
+  {
+    "condition": "C8",
+    "game_id": "groq-hint-v4-pilot50-r2/pilot-001/C8",
+    "mode": "live",
+    "private_truth": {
+      "category": "Famous People & Celebrities",
+      "hint": "Talk show",
+      "imposter": "P1",
+      "target": "Jimmy Kimmel"
+    },
+    "public_transcript": [
+      {
+        "clues": [
+          {
+            "clue": "late-night",
+            "player": "P3"
+          },
+          {
+            "clue": "talkshow",
+            "player": "P5"
+          },
+          {
+            "clue": "host",
+            "player": "P2"
+          },
+          {
+            "clue": "studio",
+            "player": "P4"
+          },
+          {
+            "clue": "interview",
+            "player": "P1"
+          }
+        ],
+        "eliminated": "P3",
+        "round": 1,
+        "tie": true,
+        "votes": {
+          "P1": "P2",
+          "P2": "P3",
+          "P3": "P5",
+          "P4": "P5",
+          "P5": "P3"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "panel",
+            "player": "P1"
+          },
+          {
+            "clue": "comedian",
+            "player": "P5"
+          },
+          {
+            "clue": "live",
+            "player": "P4"
+          },
+          {
+            "clue": "emcee",
+            "player": "P2"
+          }
+        ],
+        "eliminated": "P5",
+        "round": 2,
+        "tie": true,
+        "votes": {
+          "P1": "P5",
+          "P2": "P5",
+          "P4": "P2",
+          "P5": "P2"
+        }
+      },
+      {
+        "clues": [
+          {
+            "clue": "anchor",
+            "player": "P2"
+          },
+          {
+            "clue": "panelist",
+            "player": "P1"
+          },
+          {
+            "clue": "varietals",
+            "player": "P4"
+          }
+        ],
+        "eliminated": "P1",
+        "round": 3,
+        "tie": false,
+        "votes": {
+          "P1": "P2",
+          "P2": "P1",
+          "P4": "P1"
+        }
+      }
+    ],
+    "researcher_private": true,
+    "split": "pilot",
+    "stratum": [
+      "C8",
+      "ordinary",
+      "late"
+    ],
+    "win_reason": "imposter_eliminated",
+    "winner": "ordinary"
+  }
+]

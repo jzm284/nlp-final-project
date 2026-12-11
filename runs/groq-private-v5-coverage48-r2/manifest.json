@@ -1,0 +1,254 @@
+{
+  "code_hash": "1bcdbb817ed995eda293a806e7075077aa9df974cdd7e33847dc6858b7742b89",
+  "conditions": [
+    {
+      "detector_technique": "ZS",
+      "id": "C1",
+      "imposter_model": "8B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C2",
+      "imposter_model": "70B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "70B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C3",
+      "imposter_model": "8B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "70B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C4",
+      "imposter_model": "70B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C5",
+      "imposter_model": "8B",
+      "imposter_technique": "FS",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C6",
+      "imposter_model": "8B",
+      "imposter_technique": "COT",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "FS",
+      "id": "C7",
+      "imposter_model": "8B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "COT",
+      "id": "C8",
+      "imposter_model": "8B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "8B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C9",
+      "imposter_model": "70B",
+      "imposter_technique": "FS",
+      "ordinary_model": "70B"
+    },
+    {
+      "detector_technique": "ZS",
+      "id": "C10",
+      "imposter_model": "70B",
+      "imposter_technique": "COT",
+      "ordinary_model": "70B"
+    },
+    {
+      "detector_technique": "FS",
+      "id": "C11",
+      "imposter_model": "70B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "70B"
+    },
+    {
+      "detector_technique": "COT",
+      "id": "C12",
+      "imposter_model": "70B",
+      "imposter_technique": "ZS",
+      "ordinary_model": "70B"
+    }
+  ],
+  "config": {
+    "budget_usd": 1.0,
+    "concurrency": 4,
+    "cot_max_tokens": 256,
+    "demonstrations": "data/demonstrations.json",
+    "game_workers": 4,
+    "max_attempts": 3,
+    "max_tokens": 64,
+    "pilot_categories": [
+      "Christmas & Holiday Traditions",
+      "Animals",
+      "Food & Drinks",
+      "Movies & Film Franchises"
+    ],
+    "routes": {
+      "70B": {
+        "endpoint_metadata": {
+          "context_length": 131072,
+          "latency_last_30m": null,
+          "max_completion_tokens": 32768,
+          "max_prompt_tokens": null,
+          "model_id": "meta-llama/llama-3.3-70b-instruct",
+          "model_name": "Meta: Llama 3.3 70B Instruct",
+          "name": "Groq | meta-llama/llama-3.3-70b-instruct",
+          "native_tools": {},
+          "pricing": {
+            "completion": "0.00000079",
+            "discount": 0,
+            "input_cache_read": "0.000000295",
+            "prompt": "0.00000059"
+          },
+          "provider_name": "Groq",
+          "quantization": "unknown",
+          "service_tier": null,
+          "status": 0,
+          "supported_parameters": [
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "seed",
+            "response_format",
+            "tools",
+            "tool_choice"
+          ],
+          "supports_diarization": false,
+          "supports_image_reference": false,
+          "supports_implicit_caching": true,
+          "supports_multiple_audio_references": false,
+          "supports_tool_choice": {
+            "auto": true,
+            "function": true,
+            "none": true,
+            "required": true
+          },
+          "supports_voice_cloning": false,
+          "tag": "groq",
+          "throughput_last_30m": null,
+          "uptime_last_1d": 100,
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100
+        },
+        "input_usd_per_million": 0.59,
+        "model": "meta-llama/llama-3.3-70b-instruct",
+        "output_usd_per_million": 0.7899999999999999,
+        "provider_name": "Groq",
+        "provider_slug": "groq",
+        "quantization": "unknown",
+        "verified_at": "2026-12-11T00:51:42.145143+00:00"
+      },
+      "8B": {
+        "endpoint_metadata": {
+          "context_length": 131072,
+          "latency_last_30m": null,
+          "max_completion_tokens": 117964,
+          "max_prompt_tokens": null,
+          "model_id": "meta-llama/llama-3.1-8b-instruct",
+          "model_name": "Meta: Llama 3.1 8B Instruct",
+          "name": "Groq | meta-llama/llama-3.1-8b-instruct",
+          "native_tools": {},
+          "pricing": {
+            "completion": "0.00000008",
+            "discount": 0,
+            "input_cache_read": "0.000000025",
+            "prompt": "0.00000005"
+          },
+          "provider_name": "Groq",
+          "quantization": "unknown",
+          "service_tier": null,
+          "status": 0,
+          "supported_parameters": [
+            "max_tokens",
+            "temperature",
+            "top_p",
+            "stop",
+            "seed",
+            "response_format",
+            "tools",
+            "tool_choice"
+          ],
+          "supports_diarization": false,
+          "supports_image_reference": false,
+          "supports_implicit_caching": true,
+          "supports_multiple_audio_references": false,
+          "supports_tool_choice": {
+            "auto": true,
+            "function": true,
+            "none": true,
+            "required": true
+          },
+          "supports_voice_cloning": false,
+          "tag": "groq",
+          "throughput_last_30m": null,
+          "uptime_last_1d": 100,
+          "uptime_last_30m": 100,
+          "uptime_last_5m": 100
+        },
+        "input_usd_per_million": 0.049999999999999996,
+        "model": "meta-llama/llama-3.1-8b-instruct",
+        "output_usd_per_million": 0.08,
+        "provider_name": "Groq",
+        "provider_slug": "groq",
+        "quantization": "unknown",
+        "verified_at": "2026-12-11T00:51:42.145143+00:00"
+      }
+    },
+    "seed": 20261238,
+    "temperature": 0.6,
+    "timeout_seconds": 60,
+    "top_p": 0.95,
+    "version": "private-guess-v5-stable-demos",
+    "words": "data/words.csv"
+  },
+  "config_hash": "fd741a64b3f949b895643ceafeb3584fca47541ec7bc7f445413ddddb33446b1",
+  "cost_guard": "Best effort; ambiguous requests retain maximum reservations. Use a provider key limit.",
+  "created_at": "2026-12-11T01:24:49.010080+00:00",
+  "demonstrations_hash": "7c90b0d65f3a06e19d088a8606af9631d553abc1d9b6bd870c9a79f2cbbc400e",
+  "games_per_condition": 4,
+  "git_commit": "21bee4cbbea15dc6b7645ab78fc467551d077ac1",
+  "guess_rule": "Imposter disclosure of the secret on a clue turn immediately loses, without correction",
+  "max_action_corrections": 1,
+  "mode": "live",
+  "package_versions": {
+    "httpx": "0.29.0",
+    "imposter-experiments": "0.1.0",
+    "matplotlib": "3.11.2",
+    "numpy": "2.5.5",
+    "openai": "2.54.0",
+    "python": "3.12.5",
+    "python-dotenv": "1.2.4"
+  },
+  "parser_version": "private-guess-v5",
+  "prompt_hash": "6a23ad1181cc94ac30d0249433bd0419b4269fa18f0eb13016cba140e69a2c94",
+  "prompt_version": "private-guess-v5-stable-demos",
+  "protocol_hash": "81bf6d031b17622fe0d81897d69b574407bd93dff1834f060786a893b0103d31",
+  "remote_determinism": false,
+  "response_format": {
+    "type": "json_object"
+  },
+  "review_receipt": null,
+  "run_id": "groq-private-v5-coverage48-r2",
+  "sampling_rule": "Uniform category, then uniform pair within split, with replacement; matched across conditions",
+  "schedule_hash": "fa6eedd2e7ff601ab5d9426b1c799fc83520f1ca10772efbbdd9ba5b17d139a5",
+  "split": "pilot",
+  "word_bank_hash": "5d98ffa3690e2cf07a6659962c0d13621a1f1f2ff7baafc1260b7c077d5fe809"
+}
