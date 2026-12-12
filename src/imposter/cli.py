@@ -15,7 +15,7 @@ from .trials import load_banks, make_schedule, speaking_position_counts
 def selected(value):
     result = value.upper().split(",")
     if len(set(result)) != len(result) or any(c not in CONDITIONS for c in result):
-        raise argparse.ArgumentTypeError("Use unique IDs C1..C12, comma-separated")
+        raise argparse.ArgumentTypeError("Use unique IDs C1..C15, comma-separated")
     return result
 
 
@@ -149,7 +149,7 @@ def dispatch(args):
     validate_config(cfg, live=getattr(args, "live", False))
     split = args.split or ("pilot" if args.command == "smoke" else "evaluation")
     games = args.games or (1 if args.command == "smoke" else 5 if split == "pilot" else 100)
-    conditions = args.conditions or (["C3"] if args.command == "smoke" else list(CONDITIONS))
+    conditions = args.conditions or (["C3"] if args.command == "smoke" else [f"C{i}" for i in range(1, 13)])
     if args.command == "smoke" and (split != "pilot" or games != 1 or conditions != ["C3"]):
         raise ValueError("Smoke is fixed to one pilot scenario in C3; use run for other settings")
     words, demos = load_banks(cfg["words"], cfg["demonstrations"])

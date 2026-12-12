@@ -78,6 +78,10 @@ def prepare(store, run_id, config, split, games, conditions, live, resume=False,
     if path.exists() or store.actions or store.attempts or store.games or store.read("schedule.jsonl"):
         raise ValueError("Run already exists; use --resume or a new --run-id")
     validate_config(config, live)
+    required_models = {model for cid in conditions for model in
+                       (CONDITIONS[cid].imposter_model, CONDITIONS[cid].ordinary_model)}
+    if not required_models <= set(config["routes"]):
+        raise ValueError("Missing a configured model route required by selected conditions")
     words, demos = load_banks(config["words"], config["demonstrations"])
     schedule = make_schedule(words, split, games, config["seed"], **(
         {"pilot_categories": config["pilot_categories"]} if "pilot_categories" in config else {}))
@@ -256,7 +260,7 @@ async def run_experiment(directory, run_id, config=None, split="evaluation", gam
     client = None
     try:
         manifest, schedule, demos = prepare(store, run_id, config, split, games,
-                                            conditions or list(CONDITIONS), live, resume, freeze)
+                                            conditions or [f"C{i}" for i in range(1, 13)], live, resume, freeze)
         cfg = manifest["config"]
         client = backend or (OpenRouter(cfg) if live else Mock())
         service = Service(cfg, client, store, live)

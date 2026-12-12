@@ -9,6 +9,8 @@ __pycache__/
 .DS_Store
 reports/
 backups/
+/runs/*
 !runs/README.md
+/runs.zip
 build/
 dist/

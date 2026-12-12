@@ -1,0 +1,12 @@
+{
+  "author_reviewed": true,
+  "conditions": [
+    "C13",
+    "C14",
+    "C15"
+  ],
+  "created_at": "2026-12-11T19:12:01.465394+00:00",
+  "games_per_condition": 100,
+  "note": "Review receipt, not evidence of pilot success or course approval",
+  "protocol_hash": "00e34fc45114bc2e7b3239ea8c7793a63cd4c8702e2be0bea6af8d248708232c"
+}

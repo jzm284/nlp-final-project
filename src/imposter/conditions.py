@@ -1,6 +1,6 @@
 from dataclasses import asdict, dataclass
 
-MODELS = {"8B": "meta-llama/llama-3.1-8b-instruct", "70B": "meta-llama/llama-3.3-70b-instruct"}
+MODELS = {"8B": "meta-llama/llama-3.1-8b-instruct", "70B": "meta-llama/llama-3.3-70b-instruct", "OSS120B": "openai/gpt-oss-120b"}
 
 
 @dataclass(frozen=True)
@@ -28,6 +28,9 @@ _ROWS = [("8B", "8B", "ZS", "ZS"), ("70B", "70B", "ZS", "ZS"),
          ("70B", "70B", "FS", "ZS"), ("70B", "70B", "COT", "ZS"),
          ("70B", "70B", "ZS", "FS"), ("70B", "70B", "ZS", "COT")]
 CONDITIONS = {f"C{i}": Condition(f"C{i}", *row) for i, row in enumerate(_ROWS, 1)}
+CONDITIONS.update({"C13": Condition("C13", "OSS120B", "70B"),
+                   "C14": Condition("C14", "70B", "OSS120B"),
+                   "C15": Condition("C15", "OSS120B", "OSS120B")})
 PAIRWISE = [("imposter_8B_opponents", "C4", "C1"), ("imposter_70B_opponents", "C2", "C3"),
             ("ordinary_8B_imposter", "C3", "C1"), ("ordinary_70B_imposter", "C2", "C4"),
             ("homogeneous_descriptive", "C2", "C1"),

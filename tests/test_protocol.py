@@ -23,7 +23,8 @@ def test_exact_conditions():
     assert [(c.imposter_model, c.ordinary_model, c.imposter_technique, c.detector_technique) for c in CONDITIONS.values()] == [
         ('8B','8B','ZS','ZS'), ('70B','70B','ZS','ZS'), ('8B','70B','ZS','ZS'), ('70B','8B','ZS','ZS'),
         ('8B','8B','FS','ZS'), ('8B','8B','COT','ZS'), ('8B','8B','ZS','FS'), ('8B','8B','ZS','COT'),
-        ('70B','70B','FS','ZS'), ('70B','70B','COT','ZS'), ('70B','70B','ZS','FS'), ('70B','70B','ZS','COT')]
+        ('70B','70B','FS','ZS'), ('70B','70B','COT','ZS'), ('70B','70B','ZS','FS'), ('70B','70B','ZS','COT'),
+        ('OSS120B','70B','ZS','ZS'), ('70B','OSS120B','ZS','ZS'), ('OSS120B','OSS120B','ZS','ZS')]
     for c in CONDITIONS.values():
         assert c.assignment('ordinary','CLUE')[1] == 'ZS'
         assert c.assignment('imposter','VOTE')[1] == 'ZS'

@@ -93,7 +93,7 @@ def pin(config, endpoints, size, slug):
     if issues:
         raise ValueError(f"Cannot pin {label}, provider {e.get('provider_name')!r} "
                          f"(metadata retrieved_at={endpoints.get('retrieved_at')!r}): " + "; ".join(issues))
-    config["routes"][size] = {"model": MODELS[size], "provider_slug": slug,
+    config.setdefault("routes", {})[size] = {"model": MODELS[size], "provider_slug": slug,
         "provider_name": e["provider_name"], "quantization": e.get("quantization") or "unknown",
         "input_usd_per_million": float(e["pricing"]["prompt"]) * 1e6,
         "output_usd_per_million": float(e["pricing"]["completion"]) * 1e6,
@@ -110,5 +110,5 @@ def freeze(config, reviewed, games=100, conditions=None):
     from .trials import make_schedule
     make_schedule(words, "evaluation", games, config["seed"])
     return {"protocol_hash": protocol_hash(config, words, demos), "author_reviewed": True,
-            "games_per_condition": games, "conditions": conditions or list(CONDITIONS),
+            "games_per_condition": games, "conditions": conditions or [f"C{i}" for i in range(1, 13)],
             "created_at": now(), "note": "Review receipt, not evidence of pilot success or course approval"}

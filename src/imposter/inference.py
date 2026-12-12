@@ -47,8 +47,10 @@ def validate_config(config, live=False):
         raise ValueError("Budget and timeout must be finite and positive")
     if config["cot_max_tokens"] <= config["max_tokens"]:
         raise ValueError("CoT requires a larger output cap")
-    if set(config["routes"]) != set(MODELS):
-        raise ValueError("Exactly the two specified models are required")
+    if not {"8B", "70B"} <= set(config["routes"]):
+        raise ValueError("The 8B and 70B routes are required")
+    if not set(config["routes"]) <= set(MODELS):
+        raise ValueError("Unknown model route")
     for size, route in config["routes"].items():
         if route["model"] != MODELS[size]:
             raise ValueError("Model identities are fixed by the protocol")
@@ -156,12 +158,32 @@ class OpenRouter:
 
     async def complete(self, messages, model, technique, action_id):
         route = self.config["routes"][model]
-        cap = self.config["cot_max_tokens"] if technique == "COT" else self.config["max_tokens"]
+        cap = route.get("completion_cap", self.config["cot_max_tokens"] if technique == "COT" else self.config["max_tokens"])
+        if model == "OSS120B":
+            context = json.loads(messages[1]["content"])
+            action = context["action"]
+            if action == "VOTE":
+                schema = {"type": "object", "properties": {"vote": {"type": "string", "enum": context["legal_vote_targets"]}},
+                          "required": ["vote"], "additionalProperties": False}
+            elif "hint" in context:
+                clue = {"anyOf": [{"type": "string", "pattern": r"^[A-Za-z]+(?:[-'][A-Za-z]+)*$"},
+                                   {"type": "string", "const": context["hint"]}]}
+                schema = {"type": "object", "properties": {"inferred_secret": {"type": "string"}, "clue": clue},
+                          "required": ["inferred_secret", "clue"], "additionalProperties": False}
+            else:
+                schema = {"type": "object", "properties": {"clue": {"type": "string", "pattern": r"^[A-Za-z]+(?:[-'][A-Za-z]+)*$"}},
+                          "required": ["clue"], "additionalProperties": False}
+            response_format = {"type": "json_schema", "json_schema": {"name": "imposter_action", "strict": True, "schema": schema}}
+            extra = {"provider": provider_options(route),
+                     "reasoning": {"effort": route.get("reasoning_effort", "medium"), "exclude": True}}
+        else:
+            response_format = {"type": "json_object"}
+            extra = {"provider": provider_options(route)}
         response = await self.client.chat.completions.create(
             model=route["model"], messages=messages, temperature=self.config["temperature"],
             top_p=self.config["top_p"], max_tokens=cap, stream=False,
-            response_format={"type": "json_object"},
-            extra_body={"provider": provider_options(route)})
+            response_format=response_format,
+            extra_body=extra)
         return response_metadata(response.model_dump(mode="json"), route)
 
     async def close(self):
